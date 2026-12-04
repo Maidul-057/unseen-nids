@@ -211,3 +211,154 @@ An earlier variant that fixed order violations by stepping the perturbation back
 - **Wording:** RQ1 remains answerable in every case; how strongly it can be worded now depends on the G3 status.
 - **Robustness numbers:** they are valid within the stated budget, but not comparable at face value with Zaro's.
 - **Unchanged:** the primary metric U, the primary contrasts C1–C3, the decision rules, the ±5 pp margin and the seed rule.
+
+---
+
+## Amendment 2 — pre-publication audit (2026-12-05)
+
+**Status:** proposed and awaiting the authors' approval. It will be tagged `plan-v1.0-amend-2`.
+
+**Results seen before writing it: none from this study.** No model of this study has been trained. New evidence used:
+- (a) full texts of six additional papers (`LITERATURE_CHECK.md`);
+- (b) the CICFlowMeter source code (`FEATURE_CONTROL_AUDIT.md`);
+- (c) a replica of Zaro's exact `craft()` attack run against two **randomly initialised, untrained** stand-in models (a 2-layer MLP and a linear model) on 14,642 test attack flows;
+- (d) simulations of statistical power.
+
+Amendment 1 is not edited. Where this amendment replaces part of it, it says so.
+
+### A2.1 — Literature and novelty (affects v1.0, Sections 1.1 and 2)
+
+- **Change of wording.** The closest new precedent is Peppes et al. (2026, *Appl. Sci.* 16:10178). It tests GAN augmentation against one held-out family (PortScan) at fixed FPRs over 5 seeds, on a different release of the dataset, and finds no detectable effect. It must be cited. Contribution 1 is reworded to: "a controlled measurement of the effect of **adversarial (worst-case-direction) training specifically**, separated from undirected augmentation by a matched noise control, on held-out-family detection across four families in the improved CIC-IDS2017 release". We do not claim to be the first to study augmentation and unseen-family detection.
+- **Open, but not blocking the pilot:** GT-CSAT (*Appl. Sci.* 16(8):3944) was only partly visible. Its experiments section must be read before the thesis's related-work chapter is final. If it contains a held-out-family experiment with AT, it will be added here, with its effect on our claims.
+- Full matrix and assessment: `LITERATURE_CHECK.md`.
+
+### A2.2 — Threat-model wording (affects v1.0, Section 7.1; the feature set is unchanged)
+
+- **Finding** (`FEATURE_CONTROL_AUDIT.md`): of Zaro's 42 perturbable features, 1 is directly controlled, 13 are attacker-emitted but costly, 16 also depend on the victim's traffic (bidirectional or mixed), 12 are unresolved, and none is victim-only.
+- **Decision: keep the 42 features.** They are pre-specified, comparable with Zaro, and RQ1 concerns the effect of AT under a fixed perturbation model, not how realistic that model is.
+- **Required wording:** "a feature-space stress test over Zaro's 42 initiator-contributed features". Never "attacker-controllable features" without qualification, and never "realistic" or "operational" evasion.
+- **Added descriptive diagnostic** (no retraining): for successful A2 evasions, the share of the total |Δz| that falls on each audit class.
+- **Added secondary sensitivity analysis** (evaluation only, no retraining): A2 is re-run with the 12 unresolved features frozen (30 perturbable features) on the clean and AT-0.5 models, all-known fold, all seeds. It is reported as secondary and is not used in any gate or decision rule.
+
+### A2.3 — Attack naming and the exact form of G2 (replaces G2 in A1.7)
+
+**Verified evidence.** Zaro's exact attack (10 steps of size ε/4, no random start, clamp in z, then his raw-space projection) was replicated in numpy and run against two untrained stand-in models. In all cases 99.4–100% of outputs left the stated ball. Median realised ‖Δz‖∞ on controllable features:
+
+| Nominal ε | Random MLP: median (p99) | Random linear: median (p99) |
+| --- | --- | --- |
+| 0.05 | 0.064 (0.101) | 0.064 (0.204) |
+| 0.1 | 0.174 (0.204) | 0.178 (0.204) |
+| 0.2 | 0.216 (0.391) | 0.243 (0.474) |
+| 0.5 | 0.924 (0.924) | 0.924 (0.966) |
+
+- **Why it happens regardless of the model:** before projection, 75–100% of controllable coordinates sit at exactly ±ε. Rounding the integer features then overshoots, most often on Fwd IAT Min, Flow IAT Min, Total Length of Fwd Packet and Packet Length Max.
+- **Not yet verified:** the same on Zaro's *trained* models. The pilot measures it on our reproduced clean 1D-CNN.
+
+**Three attacks, named explicitly:**
+- **A1-faithful** (called "A1-orig" in A1.2): Zaro's procedure and projection unchanged. For every flow the pilot records the realised ‖Δz‖∞, and reports its median, 99th percentile and the share of flows outside the nominal ε.
+  - Used **only** to compare with Zaro's published numbers.
+  - Excluded from every metric, gate and worst case.
+  - Always described as "nominal ε; realised budget larger".
+- **A1-compliant** (called "A1v" in A1.2): Zaro's schedule, with the Amendment-1 projection applied at the end. Every output is inside the ball.
+- **A2-strong:** random start, 50 steps, 5 restarts, Amendment-1 projection at every step.
+
+**G2 compares only attacks with the same feasible set.** Let DR_X(ε) be the detection rate of the **clean** 1D-CNN after attack X, at its validation threshold t, averaged with equal weight over DoS, DDoS, PortScan and BruteForce on set E, in percentage points. Then:
+- **G2(i):** DR_A2(ε) ≤ DR_A1c(ε) + 0.5, for every ε ∈ {0.05, 0.1, 0.2, 0.5}. Here A1c is A1-compliant.
+- **G2(ii):** |DR_A2×2(0.5) − DR_A2(0.5)| < 2, where A2×2 uses 100 steps and 10 restarts.
+- **G2(iii):** DR_A2(2.0) < 10.
+- G2 passes only if (i), (ii) and (iii) all pass.
+
+**Rule for claims about strength.** We may say that A2 is at least as strong as Zaro's *schedule* under the same budget. We may **not** say that A2 is stronger than Zaro's original attack, because that attack uses a larger realised budget. Comparisons with A1-faithful are descriptive and always come with its realised norms.
+
+### A2.4 — The primary AT budget (v1.0, Section 5): kept at ε = 0.5
+
+**Reassessment.** v1.0's reason for choosing 0.5 was that Zaro's clean 1D-CNN kept 98.0% robust detection at ε = 0.1 and 91.1% at 0.2, so smaller budgets left little room for AT. Those numbers came from attacks whose realised budget was larger than nominal (A2.3). Two consequences:
+- **The argument for a large primary budget is not weakened.** An attack held strictly inside the same nominal ball is weaker, so a clean model is likely to be *at least* as robust at 0.1 and 0.2 as Zaro reports, leaving even less room for AT.
+- **Our ε = 0.5 is not Zaro's "0.5".** His realised perturbation at nominal 0.5 is about 0.92 at the median.
+
+**Decision: ε = 0.5 stays primary, and ε = 0.2 stays secondary.** No methodological reason to change them has been found, and any change now would be an untested guess. The risk that the clean model is already robust within 0.5 is handled by G3's UNINFORMATIVE status (A2.6), not by changing the budget.
+
+**What ε means.** ε is an **experimental design parameter**: a bound in standardised signed-log units, fitted on each training fold. It is not a measure of real attacker effort, and it is not comparable across datasets (Alsaadi et al. 2026 show such budgets can differ by orders of magnitude). We make no claim that 0.5 is "realistic".
+
+### A2.5 — Statistical power: per contrast versus joint (adds to A1.6)
+
+**The smallest detectable effects in A1.6 are per contrast** (a single paired t-test). The decision rule needs **both** C1 and C2 to be significant after Holm. The two contrasts share the AT arm, so they are correlated (r ≈ 0.5 in simulation). Simulated with 40,000 runs per row, assuming the clean and noise arms have equal means:
+
+| Seeds | SD_d (pp) | True AT effect (pp) | P(C1 significant, unadjusted) | P(C1 **and** C2 significant after Holm, same sign) | P(both TOST-equivalent within ±5 pp) |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 2 | 0 | 0.05 | 0.002 | 0.99 |
+| 5 | 2 | 5 | 0.98 | 0.87 | 0.01 |
+| 5 | 4 | 0 | 0.05 | 0.002 | 0.32 |
+| 5 | 4 | 5 | 0.56 | **0.19** | 0.01 |
+| 5 | 4 | 10 | 0.98 | 0.87 | 0.00 |
+| 10 | 4 | 5 | 0.94 | 0.79 | 0.01 |
+| 10 | 4 | 0 | 0.05 | 0.002 | 0.91 |
+
+**Interpretation, fixed now:**
+- With 5 seeds and SD_d near 4 pp, a true 5 pp AT effect is detected by the joint rule only about 19% of the time, and a true null is shown equivalent only about 32% of the time. The most likely outcome is then **inconclusive**, and it must be reported as such.
+- The seed-extension rule (A1.6 point 2) is **kept unchanged**. It already triggers in this regime, and 10 seeds give 0.79 and 0.91. No flaw was found that would justify changing it.
+- The decision rules, Holm across C1–C3 and the ±5 pp TOST margin are all unchanged.
+
+### A2.6 — Exact formulas for G3 and G4 (replaces the G3 and G4 rows of A1.7, and the UNINFORMATIVE definition in A1.8)
+
+**Notation.**
+- For model m (clean, noise-0.5, AT-0.5), budget ε and attack set 𝒜, let R_m^𝒜(ε) be the share of flows still detected (score ≥ t_m) after **every** attack in 𝒜.
+- It is computed per family on the common subset S (A1.3) and then averaged with equal weight over DoS, DDoS, PortScan and BruteForce.
+- All quantities are in percentage points, from 0 to 100.
+- Notation: 𝒜₃ = {A1-compliant, A2, A3} and 𝒜₂ = {A1-compliant, A2}.
+
+**G3 (manipulation check).** It always uses R^𝒜₃ on S, so it does **not** depend on G4's outcome; this removes the circularity in A1.7.
+- Headroom: **H = 100 − R_clean^𝒜₃(0.5)**.
+- **UNINFORMATIVE** if H < 10.
+- Otherwise the required gain is **g\* = min(20, 0.5 × H)**, which lies between 5 and 20.
+- **PASS** if R_AT^𝒜₃(0.5) − R_clean^𝒜₃(0.5) ≥ g\* **and** R_AT^𝒜₃(0.5) − R_noise^𝒜₃(0.5) ≥ g\*.
+- Otherwise **GATE-FAIL**.
+- **Example:** if the clean model keeps 70% under attack, then H = 30 and g\* = 15. AT-0.5 must then reach at least 85% and must beat noise-0.5 by at least 15 pp.
+
+**G4 (gradient masking, on AT-0.5).** For ε ∈ {0.2, 0.5}:
+- room(ε) = R_AT^𝒜₂(ε), the share still detected after the gradient attacks alone (on S);
+- gap(ε) = R_AT^𝒜₂(ε) − R_AT^𝒜₃(ε), how much the black-box attack A3 finds beyond the gradient attacks.
+
+The two parts of G4:
+- **Part (a) at ε:** UNINFORMATIVE if room(ε) < 10, because the gradient attacks already defeat at least 90%, leaving almost nothing for A3 to reveal. Otherwise it passes if gap(ε) ≤ 5.
+- **Part (b):** detection after A2 alone, on E, at ε = 2.0 must be below 10.
+
+The G4 status:
+- **GATE-FAIL** if (b) fails, or if (a) fails at any ε where it is informative.
+- **UNINFORMATIVE** if (b) passes and (a) is uninformative at both budgets.
+- **PASS** otherwise.
+
+**Primary robustness metric for reporting:** R^𝒜₂ on E if G4 is PASS; otherwise R^𝒜₃ on S.
+
+### A2.7 — Can Amendment 1 be tagged and pushed?
+
+**Yes, together with this amendment.** Amendment 1 stays unchanged as the historical record. The parts it superseded are listed above: the G2 formula, and G3/G4 with their UNINFORMATIVE definition. The rest of Amendment 1 stands, including the corrected projection, the A3-subset definitions, the threshold terminology, the feature-order freeze and the status definitions.
+
+**Order of tagging:**
+1. Tag `plan-v1.0-amend-1` on the Amendment 1 commit.
+2. Tag `plan-v1.0-amend-2` on this commit.
+3. Push `main` and all three tags.
+
+### A2.8 — Final pilot implementation checklist (replaces A1.9)
+
+1. **Integrity:** verify the SHA-256 checksums of the zip and the five CSVs; preprocess as in v1.0, Section 3.2; assert the row and family counts, the 82 features and the 42 perturbable ones, and both feature-order hashes. Keep raw labels as metadata only.
+2. **Splits:** build the seed-0 pools and samples; assert that pools are disjoint, and that benign train, validation and test sets are disjoint, by row index.
+3. **Leakage:** for every fold, assert that the held-out family is absent from the training data, scaler data, range and integer statistics, perturbation pools and surrogate.
+4. **Projection:** implement the Amendment-1 projection in float64 and unit-test it, with every assertion, on the diagnostic sample before any training. Expected result: 0% outside the ball and 0 fallbacks.
+5. **Training:** train clean, noise-0.2, AT-0.2, noise-0.5 and AT-0.5 on the all-known fold, with matched seeds and batch order. Log clean and adversarial losses for the AT bug check (A1.1).
+6. **Threshold:** compute it from validation scores only, then save and hash it before any test scoring.
+7. **Clean held-out folds:** for the clean model only, run the 6 held-out folds for G1. Never score AT or noise models on held-out families in the pilot.
+8. **Subset S:** draw S with `default_rng(seed + 777)` and save its indices before any attack.
+9. **Attacks:** run A1-faithful (recording realised norms), A1-compliant, A2-strong and A2×2 at ε ∈ {0.05, 0.1, 0.2, 0.5, 1.0, 2.0}, and A3 on S at ε ∈ {0.2, 0.5}. Run the projection assertions on every output except A1-faithful's.
+10. **Metrics:** compute R^𝒜₂ on E, R^𝒜₂ and R^𝒜₃ on S, the audit-class shares of |Δz|, derived-feature violation rates, and test FPR overall and on true-benign versus Attempted flows.
+11. **Gates:** evaluate G0–G6 with the formulas of A2.3 and A2.6 and the statuses of A1.8. Write each status with the numbers that produced it.
+12. **Saving:** save configuration, seeds, versions, logs, metrics, checkpoints and timings to Drive. Runs must be resumable. Write any ERROR run to `errors/`.
+13. **Reports:** build pilot tables and plots from saved files only. Extrapolate the measured time to the full plan, including the 30-feature sensitivity run (A2.2), for G6.
+
+### Effect of Amendment 2 on conclusions
+
+- **Novelty claim narrowed** (A2.1).
+- **Threat-model wording made more modest** (A2.2).
+- **Robustness comparisons with Zaro become descriptive only** (A2.3).
+- **The joint power of the primary decision rule is stated honestly** (A2.5).
+- **Unchanged:** the research question, the primary metric, the contrasts, the budgets, the margins, the seed rule and the frozen v1.0 text.
