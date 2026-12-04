@@ -10,6 +10,7 @@ Undergraduate thesis project, Department of CSE, SUST.
 | --- | --- |
 | `ANALYSIS_PLAN.md` | The frozen analysis plan (v1.0, 2026-12-05). Written before any model of this study was trained. |
 | `AMENDMENTS.md` | Every change made after the freeze: dated, with a reason. |
+| `feature_order.json` | The frozen, ordered list of the 82 model features and the 42 attacker-controllable ones (names only, no data). |
 
 The frozen version is identified by the Git tag `plan-v1.0-frozen`.
 
