@@ -1,0 +1,22 @@
+# Adversarial training and unseen attack-family detection in NIDS
+
+Undergraduate thesis project, Department of CSE, SUST.
+
+**Question:** At a fixed 1% false-positive rate, does adversarial training change how well a flow-based intrusion detector catches attack families it never saw in training?
+
+## Contents
+
+| File | Purpose |
+| --- | --- |
+| `ANALYSIS_PLAN.md` | The frozen analysis plan (v1.0, 2026-12-05). Written before any model of this study was trained. |
+| `AMENDMENTS.md` | Every change made after the freeze: dated, with a reason. |
+
+The frozen version is identified by the Git tag `plan-v1.0-frozen`.
+
+## Data
+
+This repository does **not** contain any dataset. The study uses the improved CIC-IDS2017 release (Engelen et al., 2021; Liu et al., 2022), which must be obtained from its distributors. The exact file checksums are in `ANALYSIS_PLAN.md`, Section 3.1.
+
+## Built on
+
+The pipeline builds on the MIT-licensed code of Zaro (2026), *Adversarial Robustness Is Not Zero-Day Generalization* (arXiv:2611.00713).

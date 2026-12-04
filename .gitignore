@@ -1,0 +1,11 @@
+# Never commit data, credentials or large outputs
+data/
+*.csv
+*.zip
+*.parquet
+*.pt
+checkpoints/
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
