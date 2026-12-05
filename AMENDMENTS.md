@@ -362,3 +362,102 @@ The G4 status:
 - **Robustness comparisons with Zaro become descriptive only** (A2.3).
 - **The joint power of the primary decision rule is stated honestly** (A2.5).
 - **Unchanged:** the research question, the primary metric, the contrasts, the budgets, the margins, the seed rule and the frozen v1.0 text.
+
+---
+
+## Amendment 3 — final pre-publication checks (2026-12-05)
+
+**Status:** proposed and awaiting the authors' approval. It will be tagged `plan-v1.0-amend-3`.
+
+**Results seen before writing it: none from this study.** No model has been trained. New evidence: simulations of the seed-extension rule, and the authors' full reading of GT-CSAT.
+
+v1.0, Amendment 1 and Amendment 2 are not edited. Where this amendment overrides them, it says so.
+
+### A3.1 — Threat-model terminology (overrides wording in v1.0 §5, §7.1, A1.5, A2.2 and A2.8)
+
+**Binding term.** Wherever an earlier text says "attacker-controllable features", "the 42 controllable features" or "initiator-contributed features", read it as **"the Zaro-defined 42-feature modifiable subset"**. The feature set itself, its hash and its use are unchanged.
+
+**Three ideas are kept apart in every text, table and figure caption:**
+
+1. **Feature selection.** The subset is chosen by a name rule in Zaro's `modifiable()` function. We reuse it for comparability; it is not our claim that these features can be controlled.
+2. **Operational attacker control.** This is established only feature by feature, in `FEATURE_CONTROL_AUDIT.md`: 1 directly controlled, 13 costly, 16 victim-dependent, 12 unresolved. It is **not** established for the subset as a whole.
+3. **Feature-space validity.** It is guaranteed only for the constraints we model: the ε-ball, the training range (extended to include x₀), integrality and triplet order (A1.2). Derived-feature identities and packet-level realisability are not guaranteed.
+
+**The 12-feature-frozen sensitivity evaluation (A2.2)** measures how much robustness depends on the 12 unresolved features. It is **not** evidence of packet-level feasibility, because the remaining 30 features still include costly and victim-dependent ones. Its caption must say so.
+
+**Supporting documents updated:** `FEATURE_CONTROL_AUDIT.md` (wording section) and `README.md`. The pilot checklist item that changes is in A3.5.
+
+### A3.2 — GT-CSAT
+
+- The authors read GT-CSAT (*Appl. Sci.* 16(8):3944) in full and found **no held-out attack-family evaluation**. Our own read of the page had been partial.
+- It is classed as **adjacent** in `LITERATURE_CHECK.md`: AT and robustness–accuracy literature that evaluates robustness to perturbed *known* attack categories. It does not answer RQ1, and the novelty assessment of A2.1 is unchanged.
+
+### A3.3 — The seed-extension rule was not reliable (replaces the rule in v1.0 §9, kept by A1.6 and A2.5)
+
+**The claim being corrected.** A2.5 said the rule "already triggers in this regime" (SD_d about 4 pp). That was wrong.
+- With 5 seeds, the expected 95% half-width is about 2.776 × SD_d / √5: 3.72 pp at SD_d = 3, **4.97 pp at SD_d = 4** and 6.21 pp at SD_d = 5.
+- A trigger of "above 5 pp" therefore fires only about half the time near SD_d = 4.
+
+**Simulation.** 40,000 runs per row. Arms: clean, noise, AT. Each contrast's SD is SD_d, with corr(C1, C2) = 0.5. The clean and noise means are equal, and AT differs by the stated true effect. "Joint sig." means C1 and C2 both significant after Holm, with the same sign. "Joint eq." means C1 and C2 both equivalent by TOST within ±5 pp.
+
+| Rule | SD_d | True AT | P(extend) | n = 5 only: joint sig. / joint eq. | With rule: joint sig. / joint eq. | Always n = 10: joint sig. / joint eq. |
+| --- | --- | --- | --- | --- | --- | --- |
+| half-width > 5 (old) | 3 | 0 | 0.22 | 0.002 / 0.72 | 0.002 / 0.87 | 0.002 / 1.00 |
+| half-width > 5 (old) | 3 | 5 | 0.22 | 0.43 / 0.01 | **0.63** / 0.01 | 0.98 / 0.01 |
+| half-width > 5 (old) | 4 | 0 | 0.60 | 0.001 / 0.31 | 0.002 / **0.78** | 0.003 / 0.91 |
+| half-width > 5 (old) | 4 | 5 | 0.60 | 0.20 / 0.01 | **0.60** / 0.01 | 0.79 / 0.01 |
+| half-width > 5 (old) | 5 | 0 | 0.83 | 0.002 / 0.11 | 0.003 / 0.60 | 0.002 / 0.66 |
+| half-width > 5 (old) | 5 | 5 | 0.83 | 0.10 / 0.01 | 0.46 / 0.01 | 0.52 / 0.01 |
+| half-width > 3 | 3 | 5 | 0.84 | 0.43 / 0.01 | 0.96 / 0.01 | 0.98 / 0.01 |
+| half-width > 3 | 4 | 5 | 0.96 | 0.19 / 0.01 | 0.78 / 0.01 | 0.78 / 0.01 |
+| half-width > 3 | 5 | 5 | 0.99 | 0.10 / 0.01 | 0.52 / 0.01 | 0.52 / 0.01 |
+
+(The "always n = 10" columns of the other rules repeat their own simulation draws and agree within ±0.01.)
+
+**Reading:**
+- The false joint-significance rate stays at 0.2–0.3% under every rule, so the problem is power, not error control.
+- The old rule loses a lot of power at SD_d = 3–4.
+- **Always running 10 seeds** gives the best power, and it removes every data-dependent decision about sample size.
+- Even with 10 seeds, a 5 pp effect is detected jointly only about 52% of the time at SD_d = 5. That limit is stated, not engineered away.
+
+**New rule, fixed now and independent of the direction of any effect:**
+1. **The primary analysis uses 10 seeds (0–9)** for the primary model and the primary variants: the 1D-CNN, with clean, noise-ε_p and AT-ε_p (ε_p = 0.5, or 0.2 under the G5 contingency, A3.4), on the all-known fold and the four primary held-out folds. **There is no conditional extension.**
+2. **Secondary analyses keep 5 seeds (0–4):** the other noise and AT variants, the Botnet and WebAttack held-out folds, the MLP, RF, the temporal check and the 30-feature sensitivity run.
+3. **Only fallback:** if the pilot's G6 extrapolation shows that rule 1 cannot fit in the compute budget after every secondary cut (A3.4), the primary analysis falls back to "5 seeds, extended to 10 if either C1's or C2's 95% half-width exceeds 3 pp". The 3 pp threshold depends only on variance; at SD_d = 3–5 it triggers 84–99% of the time, with power close to always running 10 seeds. This fallback is decided from compute alone, before any held-out result exists.
+
+**Added compute:** 5 folds × 3 variants × 5 extra seeds = 75 extra 1D-CNN trainings, 25 of them AT, plus their robustness evaluations. This is included in G6.
+
+### A3.4 — Consistency fixes found during the final check
+
+1. **G3 and G4 under the G5 contingency.** If G5 makes AT-0.2 primary (A1.7, kept), then G3's headroom H, its gains and G4 are computed for the **primary** AT variant against noise at the **same** budget, with evaluation at that budget: ε_p = 0.2 instead of 0.5. All formulas of A2.6 apply with 0.5 replaced by ε_p. Without this rule, a G5 switch would have left G3 checking a variant that is no longer primary.
+2. **G6 scope-cut order** (replaces v1.0 §10.3 and A1.7). Cut in this order until the extrapolation fits 15 T4 GPU-hours:
+   1. AT-1.0 and noise-1.0 (secondary, only run if G3 is GATE-FAIL);
+   2. the 30-feature sensitivity run;
+   3. the temporal check;
+   4. MLP down to 3 seeds;
+   5. the primary analysis down to the A3.3 fallback;
+   6. AT training steps K from 10 to 5, for all AT variants alike.
+   Primary metrics, contrasts and gates are never cut.
+3. **Cross-check of all gates (no other inconsistency found):**
+   - G0 now includes the projection assertions (A1.2), the feature-order hashes (A1.5), the threshold hash (A1.4) and the S indices (A1.3).
+   - G1 is unaffected by the projection, since clean training uses none.
+   - G2 uses only A1-compliant and A2 (A2.3).
+   - G3 and G4 use the exact formulas of A2.6, with ε_p.
+   - G5's FPR window is a test-FPR diagnostic with no recalibration (A1.4).
+   - G6 uses the cut order above.
+   - Statuses follow A1.8: G0–G2 are blocking, G3–G6 are not.
+   - No gate is evaluated on held-out results of AT or noise models during the pilot (v1.0 §6.3, item 5).
+
+### A3.5 — Changes to the final pilot checklist (A2.8; other items unchanged)
+
+- **Item 1:** "the 82 features and the 42 perturbable ones" becomes "the 82 features and the Zaro-defined 42-feature modifiable subset".
+- **Item 10:** the per-feature |Δz| shares are labelled by audit class from `FEATURE_CONTROL_AUDIT.md`, with the caption "feature-space perturbation; not evidence of operational attacker control".
+- **Item 13:** the G6 extrapolation must include the 10-seed primary analysis (A3.3) and use the cut order of A3.4.
+- **New item 14:** every output table and figure carries the plan version (v1.0 + Amendments 1–3) and the Git commit hash of the code.
+
+### Effect of Amendment 3 on conclusions
+
+- **The threat model is described more precisely**, with no change to what is computed.
+- **The primary analysis has more statistical power** (10 seeds) and no data-dependent sample-size rule.
+- **The G5 contingency now carries the manipulation and masking checks with it.**
+- **Unchanged:** the research question, the primary metric, the contrasts, the budgets, the margins, the attacks and the gate thresholds.

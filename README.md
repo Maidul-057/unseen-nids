@@ -11,8 +11,8 @@ Undergraduate thesis project, Department of CSE, SUST.
 | `ANALYSIS_PLAN.md` | The frozen analysis plan (v1.0, 2026-12-05). Written before any model of this study was trained. |
 | `AMENDMENTS.md` | Every change made after the freeze: dated, with a reason. |
 | `LITERATURE_CHECK.md` | Pre-publication literature matrix and novelty assessment (supports Amendment 2). |
-| `FEATURE_CONTROL_AUDIT.md` | Audit of how far an attacker can really move each of the 42 perturbable features (supports Amendment 2). |
-| `feature_order.json` | The frozen, ordered list of the 82 model features and the 42 perturbable ones (Zaro's selection; see FEATURE_CONTROL_AUDIT.md for how far each is really attacker-controlled). Names only, no data. |
+| `FEATURE_CONTROL_AUDIT.md` | Audit of how far an attacker can really move each feature in the Zaro-defined 42-feature modifiable subset (supports Amendment 2). |
+| `feature_order.json` | The frozen, ordered list of the 82 model features and the Zaro-defined 42-feature modifiable subset (a name-based selection, not a claim of attacker control; see FEATURE_CONTROL_AUDIT.md). Names only, no data. |
 
 The frozen version is identified by the Git tag `plan-v1.0-frozen`.
 

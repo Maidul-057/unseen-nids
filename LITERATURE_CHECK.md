@@ -1,5 +1,7 @@
 # Pre-publication literature check (2026-12-05)
 
+*Updated by Amendment 3 (2026-12-05): the GT-CSAT row and the novelty notes.*
+
 Supporting document for Amendment 2 (A2.1). The question checked is RQ1: at a fixed benign operating point, does adversarial training change detection of attack families held out of training, compared with clean training and a matched noise control?
 
 **How each paper was read:**
@@ -19,7 +21,7 @@ Supporting document for Amendment 2 (A2.1). The question checked is RQ1: at a fi
 | Simonetto et al. 2024, NeurIPS (CAPGD/CAA), arXiv:2406.00775 | Full text | A constrained adaptive attack for tabular deep learning | Includes CTU-13 botnet (feature-engineered) | Evaluated against AT | No | No | No | **Method only:** constraint repair at every step, random start; plain gradient attacks were ineffective on CTU |
 | He et al. 2026, *ESWA* 301:130491 (TabAttackBench), arXiv:2505.21027 | Full text | How effective and imperceptible are attacks on tabular data? | 11 non-network tabular datasets | No | No | No | No | **Method only:** ℓ∞ attacks succeed more but are less imperceptible than ℓ2 |
 | Simonetto et al. 2024 (TabularBench), arXiv:2408.07579 | Full text | Benchmark of AT and augmentation for robust tabular deep learning | 5 datasets incl. CTU-13 | Yes | Yes (generative augmentation) | No (in-distribution and robust accuracy only) | No | **Adjacent:** AT on tabular data, no held-out families |
-| GT-CSAT, *Appl. Sci.* 16(8):3944 (Apr 2026) | **Partial** (the experiments section was not visible) | Cost-sensitive, game-theoretic AT to escape the robustness–accuracy trade-off | Cloud Vulnerabilities Dataset, CICIDS-2017 (**release not stated** in the visible text), UNSW-NB15 | Yes (vs standard AT) | No | **Not visible** | No (5%/2% are training-time cost targets) | **Probably adjacent.** Must be confirmed from the full experiments section |
+| GT-CSAT, *Appl. Sci.* 16(8):3944 (Apr 2026) | Our own read: partial. **The authors read it in full** (2026-12-05) | Cost-sensitive, game-theoretic AT to escape the robustness–accuracy trade-off | Cloud Vulnerabilities Dataset, CICIDS-2017 (release not stated in the part we saw), UNSW-NB15 | Yes, against standard AT and an undefended baseline, evaluated with six evasion attacks (FGSM, PGD, C&W, BIM, DeepFool, IDSGAN-style) | No | **No held-out attack-family evaluation** (per the authors' full read) | No (its 5%/2% are training-time cost targets, not an evaluation operating point) | **Adjacent:** AT and robustness–accuracy literature. Its protocol measures robustness to perturbed versions of *known* attack categories, not detection of attack families absent from training, so it does not answer RQ1 |
 | AMDS 2026, arXiv:2603.00859 | Full text | Multi-stage ensemble defense | NIDS benchmarks | Baseline | No | "Unseen attack types" means unseen *adversarial algorithms* | No | **Adjacent;** its AT-generalisation claim does not concern traffic families |
 | Alhussien et al. 2024, *IEEE TNSM* | Partial (tool summary) | Transfer of constrained attacks; defense by AT | UNSW-NB15, IoT-23 | Yes | No | No ("zero-day" means new evasion variants) | No | **Adjacent** |
 | TRUST-IDS 2026, preprints.org | Full text | Shift-aware, robust, explainable NIDS | NSL-KDD, UNSW-NB15 | Augmentation inside a fused system | No | Withheld families used for validation | No (about 12.6% FPR) | **Partial overlap.** Its augmentation ablation reports no novel-type detection |
@@ -33,5 +35,6 @@ Supporting document for Amendment 2 (A2.1). The question checked is RQ1: at a fi
   - The general idea that "augmentation might change unseen-family detection" has now been tested once, with a null result.
   - Our contribution is narrower and must be stated that way: the effect of **adversarial (worst-case-direction) training specifically**, separated from undirected augmentation by a matched noise control, across four held-out families, with a check that the robustness manipulation worked, on the improved release.
   - Peppes et al. must be cited as the nearest precedent. Their seed variability supports our per-seed reporting.
-- **Still unverified:** GT-CSAT's experiments section (only partially visible). Any study published after our searches, or not indexed by them, may exist. This remains a **search-based absence, not proof**.
+- **GT-CSAT:** the authors read it in full and confirmed it has no held-out-family evaluation (2026-12-05). It is classed as adjacent.
+- **Still unverified:** any study published after our searches, or not indexed by them, may exist. This remains a **search-based absence, not proof**.
 - **Verdict:** RQ1 remains defensible for an undergraduate thesis, as a narrowly framed, controlled study. It should not be described as the first study of augmentation and unseen-family detection.

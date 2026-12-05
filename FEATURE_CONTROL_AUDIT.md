@@ -1,5 +1,7 @@
 # Feature-control audit of the 42 perturbable features (2026-12-05)
 
+*Updated by Amendment 3 (2026-12-05): the threat-model wording section.*
+
 Supporting document for Amendment 2 (A2.2). **It changes no feature set.** It changes how the threat model is described.
 
 ## Sources and method
@@ -78,8 +80,20 @@ Supporting document for Amendment 2 (A2.2). **It changes no feature set.** It ch
 - **(c) No derived identities:** relations such as bytes per second are not enforced; their violation rates are reported.
 - **(d) Unresolved features:** it moves 12 features whose controllability is unresolved.
 
-## Recommended threat-model wording for the thesis
+## Recommended threat-model wording for the thesis (revised by Amendment 3, 2026-12-05)
 
-> We use Zaro's (2026) selection of 42 features to which the flow initiator's own traffic contributes, and perturb them within an L∞ budget in standardised signed-log space, subject to range, integrality and ordering constraints. This is a **feature-space stress test** of the detector, not a model of what a real attacker can achieve: 13 of the 42 features can be moved only at a cost to the attack, 16 also depend on the victim's traffic and can be moved only partly or in one direction, and 12 have unresolved controllability. We therefore make no claim that the perturbed flows can be realised as packets, or that ε measures attacker effort.
+Three ideas must be kept apart:
 
-Words to avoid: "attacker-controllable features" (unqualified), "realistic attacks", "operational evasion".
+| Idea | Meaning | What we can claim |
+| --- | --- | --- |
+| **Feature selection** | Which features the perturbation may change: the **Zaro-defined 42-feature modifiable subset**, chosen by a name rule in Zaro's `modifiable()` function | Only that we reuse Zaro's selection, for comparability |
+| **Operational attacker control** | Whether a real attacker could move a feature by changing its own packets, and at what cost | Per the audit above: 1 directly controlled, 13 costly, 16 victim-dependent, 12 unresolved. **Not established** for the subset as a whole |
+| **Feature-space validity** | Whether a perturbed vector satisfies the constraints we model: ε-ball, training range, integrality, triplet order (Amendment 1) | Guaranteed for those constraints only. Derived-feature identities are not enforced, and packet-level realisability is not checked |
+
+Suggested sentence:
+
+> We perturb the Zaro-defined 42-feature modifiable subset within an L∞ budget in standardised signed-log space, subject to range, integrality and ordering constraints. This is a **feature-space stress test** of the detector. It is not a model of operational attacker capability: by our audit, only 1 of the 42 features is directly attacker-controlled, 13 can be moved only at a cost to the attack, 16 also depend on the victim's traffic, and 12 have unresolved controllability. The perturbed vectors satisfy our feature-space constraints, but we do not show that they can be realised as packet sequences, and ε is not a measure of attacker effort.
+
+**The 12-feature-frozen sensitivity evaluation (Amendment 2, A2.2)** shows only how much the robustness numbers depend on the 12 unresolved features. It is **not** evidence of packet-level feasibility, because the remaining 30 features still include costly and victim-dependent ones.
+
+Words to avoid: "attacker-controllable features" or "initiator-contributed features" (for the whole subset), "realistic attacks", "operational evasion", "feasible adversarial flows".
