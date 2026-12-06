@@ -14,7 +14,7 @@ Undergraduate thesis project, Department of CSE, SUST.
 | `FEATURE_CONTROL_AUDIT.md` | Audit of how far an attacker can really move each feature in the Zaro-defined 42-feature modifiable subset (supports Amendment 2). |
 | `feature_order.json` | The frozen, ordered list of the 82 model features and the Zaro-defined 42-feature modifiable subset (a name-based selection, not a claim of attacker control; see FEATURE_CONTROL_AUDIT.md). Names only, no data. |
 
-The frozen version is identified by the Git tag `plan-v1.0-frozen`.
+The frozen version is identified by the Git tag `plan-v1.0-frozen`. Amendments 1–3 were approved on 2026-12-07; the approved plan in force is tagged `plan-v1.0-approved` (see the approval record at the end of `AMENDMENTS.md`).
 
 ## Data
 
@@ -23,3 +23,7 @@ This repository does **not** contain any dataset. The study uses the improved CI
 ## Built on
 
 The pipeline builds on the MIT-licensed code of Zaro (2026), *Adversarial Robustness Is Not Zero-Day Generalization* (arXiv:2611.00713).
+
+## Licence
+
+The text in this repository is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); see `LICENSE`. The dataset is not included and remains under its providers' terms.

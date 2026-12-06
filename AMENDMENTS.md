@@ -461,3 +461,24 @@ v1.0, Amendment 1 and Amendment 2 are not edited. Where this amendment overrides
 - **The primary analysis has more statistical power** (10 seeds) and no data-dependent sample-size rule.
 - **The G5 contingency now carries the manipulation and masking checks with it.**
 - **Unchanged:** the research question, the primary metric, the contrasts, the budgets, the margins, the attacks and the gate thresholds.
+
+---
+
+## Approval record (2026-12-07)
+
+This is a record of approval, not an amendment. It changes nothing in the plan.
+
+- On 2026-12-07 the authors approved Amendments 1, 2 and 3 as written above. The status line "proposed and awaiting the authors' approval" in each amendment is historical: it describes the state when the amendment was written.
+- Approved versions are identified by these Git tags:
+
+| Tag | Content |
+| --- | --- |
+| `plan-v1.0-frozen` | Frozen analysis plan v1.0 (2026-12-05) |
+| `plan-v1.0-amend-1` | v1.0 + Amendment 1 |
+| `plan-v1.0-amend-2` | v1.0 + Amendments 1–2 |
+| `plan-v1.0-amend-3` | v1.0 + Amendments 1–3 |
+| `plan-v1.0-approved` | The above, plus this approval record and the licence |
+
+- **The plan in force for the pilot and main experiments is v1.0 as modified by Amendments 1–3.** Any later change follows the amendment policy (v1.0 §14).
+- **No model of this study had been trained at the time of approval.**
+- **Licence:** the text of this repository is licensed under CC BY 4.0 (see `LICENSE`). The CIC-IDS2017 data is not included and remains under its providers' terms.
