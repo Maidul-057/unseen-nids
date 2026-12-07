@@ -1,0 +1,121 @@
+"""Software smoke test on SYNTHETIC data only (no real data, no real results).
+Runs every pilot stage end to end on tiny fake CSVs with the real schema, on CPU, with the integrity
+constants swapped for the synthetic ones. It checks code paths, assertions, resumability and output files;
+the numbers it prints mean nothing.  Usage: python pilot/tests/smoke_synthetic.py <repo_dir> <tmp_dir>"""
+import json, os, shutil, sys, zipfile
+import numpy as np, pandas as pd
+
+repo, tmp = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.join(repo, "pilot"))
+shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+feats = json.load(open(os.path.join(repo, "feature_order.json")))["features"]
+rng = np.random.default_rng(0)
+LABELS = {"BENIGN": 3000, "BENIGN - Attempted": 60, "DoS Hulk": 400, "DDoS": 400, "Portscan": 150,
+          "Infiltration - Portscan": 150, "FTP-Patator": 300, "Botnet": 200, "Web Attack - Brute Force": 120,
+          "Infiltration": 10, "Heartbleed": 5}
+TRIP = [("Fwd Packet Length Min", "Fwd Packet Length Mean", "Fwd Packet Length Max"),
+        ("Flow IAT Min", "Flow IAT Mean", "Flow IAT Max"), ("Packet Length Min", "Packet Length Mean", "Packet Length Max"),
+        ("Fwd IAT Min", "Fwd IAT Mean", "Fwd IAT Max"), ("Active Min", "Active Mean", "Active Max"),
+        ("Idle Min", "Idle Mean", "Idle Max"), ("Bwd Packet Length Min", "Bwd Packet Length Mean", "Bwd Packet Length Max"),
+        ("Bwd IAT Min", "Bwd IAT Mean", "Bwd IAT Max")]
+rows = []
+for k, (lab, n) in enumerate(LABELS.items()):
+    shift = 0 if lab.startswith("BENIGN") else (k % 6) + 1
+    X = np.round(np.abs(rng.normal(50 + 40 * shift, 30 + 5 * shift, size=(n, len(feats)))) * rng.uniform(0.5, 3, len(feats)))
+    X[:, 1::3] += rng.random((n, len(range(1, len(feats), 3)))) * 0.5          # some non-integer columns
+    d = pd.DataFrame(X, columns=feats)
+    for a, b, c in TRIP:
+        if a in d:
+            v = np.sort(d[[a, b, c]].to_numpy(), 1); d[a], d[b], d[c] = v[:, 0], v[:, 1], v[:, 2]
+    d["Label"] = lab
+    rows.append(d)
+D = pd.concat(rows, ignore_index=True).sample(frac=1, random_state=1).reset_index(drop=True)
+for c in ["id", "Flow ID", "Src IP", "Src Port", "Dst IP", "Dst Port", "Attempted Category"]:
+    D[c] = 0
+D["Timestamp"] = "2017-07-03 09:00:00"
+zp = os.path.join(tmp, "fake.zip")
+names = ["friday.csv", "monday.csv", "thursday.csv", "tuesday.csv", "wednesday.csv"]
+with zipfile.ZipFile(zp, "w") as z:
+    for i, part in enumerate([D.iloc[k::5] for k in range(5)]):
+        z.writestr(f"CICIDS2017_improved/{names[i]}", part.to_csv(index=False))
+
+import pilot_lib as P
+# swap integrity constants for the synthetic ones (THIS IS THE ONLY PLACE THEY ARE CHANGED, AND ONLY IN TESTS)
+P.SHA["zip"] = P.sha256_file(zp)
+with zipfile.ZipFile(zp) as z:
+    os.makedirs(os.path.join(tmp, "ex"))
+    z.extractall(os.path.join(tmp, "ex"))
+for n in names:
+    P.SHA[n] = P.sha256_file(os.path.join(tmp, "ex", "CICIDS2017_improved", n))
+os.environ["SMOKE"] = "1"
+import pilot_run as R
+
+orig_import = P.import_zaro
+def import_small(*a, **k):
+    Z = orig_import(*a, **k)
+    Z.args.benign_train, Z.args.benign_test, Z.args.fam_train, Z.args.fam_test, Z.args.epochs = 1500, 600, 200, 80, 3
+    return Z
+P.import_zaro = import_small
+orig_load = P.load_data
+def load_small(Z, data_dir, log):
+    P.EXPECTED_ROWS = {"raw": len(D), "kept": None}
+    df, fe = Z.load()
+    P.EXPECTED_ROWS["kept"] = len(df)
+    P.EXPECTED_FAMILIES = df.family.value_counts().to_dict()
+    P.SHA["feature_order"] = P.sha256_text(fe)
+    P.SHA["modifiable_subset"] = P.sha256_text([c for c in fe if Z.modifiable(c)])
+    P.N_FEATURES, P.N_MODIFIABLE = len(fe), sum(Z.modifiable(c) for c in fe)
+    return orig_load(Z, data_dir, log)
+P.load_data = load_small
+P.A2_STEPS, P.A2_RESTARTS = 6, 2          # small, for speed (the frozen values are 50 and 5)
+P.S_PER_FAMILY = 30
+
+def run(out):
+    pl = R.Pilot(repo, zp, out, data_dir=os.path.join(tmp, "data"))
+    import torch
+    real = torch.cuda.is_available
+    torch.cuda.is_available = lambda: True            # setup() refuses to run without a GPU
+    torch.cuda.get_device_name = lambda i=0: "CPU (smoke test)"
+    pl.setup()
+    torch.cuda.is_available = real                    # Zaro's DEV must be 'cpu' here
+    torch.cuda.empty_cache = lambda: None
+    torch.backends.cudnn.deterministic = False
+    pl.data(); pl.projector_test(); pl.train_all_known(); pl.thresholds(); pl.clean_eval()
+    pl.loao_clean(); pl.attacks(); G, T = pl.gates(); pl.figures()
+    return pl, G
+
+out = os.path.join(tmp, "out")
+pl, G = run(out)
+print({g: G[g]["status"] for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")}, "fallbacks", pl.proj.fallbacks)
+need = ["config.json", "env.json", "split_indices.json", "projector_unit_test.json", "thresholds.json", "clean_eval.json",
+        "loao_clean.json", "S_indices.json", "gates.json", "log.txt", "figures/robustness_R2_E.png",
+        "figures/G1_reproduction.png", "tables/R3_S_pp.csv", "tables/clean_heldout_G1.csv"]
+missing = [f for f in need if not os.path.exists(os.path.join(out, f))]
+assert not missing, missing
+# resumability: a second run must load everything and give identical gates
+mt = {f: os.path.getmtime(os.path.join(out, "checkpoints", f)) for f in os.listdir(os.path.join(out, "checkpoints"))}
+pl2, G2 = run(out)
+assert {f: os.path.getmtime(os.path.join(out, "checkpoints", f)) for f in mt} == mt, "checkpoints were retrained"
+strip = lambda g: json.dumps({k: v for k, v in g.items() if k != "G6"}, sort_keys=True, default=str)
+assert strip(G) == strip(G2), "resumed run gave different gates"
+# leakage assertion must fire
+split = pl.split
+try:
+    P.fold_training({**split, "atr": {**split["atr"], "DoS": split["atr"]["DoS"]}}, P.FAMS, held="DoS"); raise SystemExit("leak not caught")
+except P.PilotError as e:
+    print("leakage check fires:", e)
+# projection assertion must fire on an out-of-ball point
+import torch
+x0 = torch.tensor(pl.E[:50], dtype=torch.float64); bad = x0.clone()
+j = int(np.flatnonzero(pl.sp.mask)[0]); bad[:, j] = bad[:, j] * 50 + 1000
+try:
+    pl.proj.check(bad, x0, 0.1, "deliberate"); raise SystemExit("ball violation not caught")
+except P.PilotError as e:
+    print("projection check fires:", str(e)[:80])
+# a different output folder with a wrong checksum must be an ERROR
+P.SHA["zip"] = "0" * 64
+try:
+    P.prepare_dataset(zp, os.path.join(tmp, "data"), pl.log); raise SystemExit("checksum not caught")
+except P.PilotError as e:
+    print("checksum check fires:", str(e)[:60])
+print("SMOKE TEST PASSED (synthetic data; numbers are meaningless)")
