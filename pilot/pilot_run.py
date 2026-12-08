@@ -19,8 +19,9 @@ def _load(path):
 
 
 class Pilot:
-    def __init__(self, repo_dir, zip_path, out_dir, data_dir="/content/data"):
-        self.repo, self.zip, self.out, self.data_dir = repo_dir, zip_path, out_dir, data_dir
+    def __init__(self, repo_dir, zip_path, out_dir, data_dir="/content/data", csv_src=None):
+        """zip_path: the verified zip (Colab); or zip_path=None and csv_src=folder with the unpacked CSVs (Kaggle)."""
+        self.repo, self.zip, self.out, self.data_dir, self.csv_src = repo_dir, zip_path, out_dir, data_dir, csv_src
         os.makedirs(out_dir, exist_ok=True)
         self.log = P.Logger(os.path.join(out_dir, "log.txt"))
         self.p = lambda *a: os.path.join(out_dir, *a)
@@ -52,7 +53,11 @@ class Pilot:
 
     # ------------------------------------------------------------ stage 2
     def data(self):
-        P.prepare_dataset(self.zip, self.data_dir, self.log)
+        if self.zip is not None:
+            P.prepare_dataset(self.zip, self.data_dir, self.log)
+        else:
+            P.require(self.csv_src is not None, "give either zip_path or csv_src")
+            P.prepare_dataset_from_csvs(self.csv_src, self.data_dir, self.log)
         self.Z = P.import_zaro(self.repo, self.data_dir, self.p("zaro_tmp"), self.log)
         zres = os.path.join(self.repo, "third_party", "zaro", "zaro_results_main.csv")
         P.require(P.sha256_file(zres) == P.SHA["zaro_results_main.csv"], "Zaro results file hash mismatch")

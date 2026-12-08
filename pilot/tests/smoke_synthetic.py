@@ -112,6 +112,13 @@ try:
     pl.proj.check(bad, x0, 0.1, "deliberate"); raise SystemExit("ball violation not caught")
 except P.PilotError as e:
     print("projection check fires:", str(e)[:80])
+# Kaggle route: unpacked CSVs verified and linked
+P.prepare_dataset_from_csvs(os.path.join(tmp, "ex"), os.path.join(tmp, "data_csv"), pl.log)
+P.SHA["monday.csv"] = "0" * 64
+try:
+    P.prepare_dataset_from_csvs(os.path.join(tmp, "ex"), os.path.join(tmp, "data_csv2"), pl.log); raise SystemExit("csv checksum not caught")
+except P.PilotError as e:
+    print("csv checksum check fires:", str(e)[:60])
 # a different output folder with a wrong checksum must be an ERROR
 P.SHA["zip"] = "0" * 64
 try:

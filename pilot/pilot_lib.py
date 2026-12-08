@@ -132,6 +132,32 @@ def prepare_dataset(zip_path, data_dir, log):
     log("all five CSV checksums OK")
 
 
+def prepare_dataset_from_csvs(src_dir, data_dir, log):
+    """For platforms that unpack the zip on upload (Kaggle datasets): the zip itself is then not available, so
+    its container checksum cannot be checked. The five CSVs, which are the data actually loaded, are verified by
+    the same SHA-256 values as in prepare_dataset() and linked (not copied or changed) into data_dir."""
+    names = ["friday.csv", "monday.csv", "thursday.csv", "tuesday.csv", "wednesday.csv"]
+    found = {}
+    for root, _, files in os.walk(src_dir):
+        for f in files:
+            if f in names:
+                require(f not in found, f"{f} found twice under {src_dir}")
+                found[f] = os.path.join(root, f)
+    require(set(found) == set(names), f"CSV files missing under {src_dir}: {sorted(set(names) - set(found))}")
+    os.makedirs(data_dir, exist_ok=True)
+    extra = [f for f in os.listdir(data_dir) if f.endswith(".csv") and f not in names]
+    require(not extra, f"unexpected CSV files in {data_dir}: {extra} (Zaro's loader reads every CSV)")
+    for n in names:
+        g = sha256_file(found[n])
+        require(g == SHA[n], f"checksum mismatch for {n}: {g}")
+        dst = os.path.join(data_dir, n)
+        if not os.path.exists(dst):
+            os.symlink(found[n], dst)
+        require(sha256_file(dst) == SHA[n], f"linked {n} does not match")
+    log("zip not available (platform unpacked it on upload): zip container checksum not checked; "
+        "all five CSV checksums OK")
+
+
 def import_zaro(repo_dir, data_dir, out_dir, log):
     """Import the vendored, hash-pinned copy of Zaro's experiment.py as a module (MIT licence)."""
     path = os.path.join(repo_dir, "third_party", "zaro", "experiment.py")

@@ -8,6 +8,7 @@ It is the pilot only; the full experiment is not run from here.
 | `pilot_lib.py` | Frozen constants, integrity checks, the Amendment 1 projection, training of the five variants, attacks A1-faithful / A1-compliant / A2 / A3, metrics, gate formulas G0-G6 |
 | `pilot_run.py` | The stages, each resumable from files on Google Drive |
 | `pilot_seed0.ipynb` | Colab notebook that runs the stages in order (built by `make_notebook.py`) |
+| `pilot_seed0_kaggle.ipynb` | The same stages on Kaggle (T4); the dataset is read from a private Kaggle dataset |
 | `tests/smoke_synthetic.py` | Software test on **synthetic** data only: every code path, assertion and resume. Its numbers mean nothing |
 | `../third_party/zaro/` | Zaro (2026) `experiment.py` and results file, MIT licence, pinned by SHA-256 |
 
@@ -18,6 +19,15 @@ It is the pilot only; the full experiment is not run from here.
 3. Runtime > Change runtime type > T4 GPU.
 4. Runtime > Run all. Allow Drive access when asked.
 5. If Colab disconnects, Run all again: finished stages load from `MyDrive/at-unseen-nids/pilot/seed0/`.
+
+## Run on Kaggle
+
+1. Upload the zip as a private Kaggle dataset (Kaggle may unpack it; both cases work).
+2. Import `pilot_seed0_kaggle.ipynb`; Add Input → the dataset; Accelerator **GPU T4 x2**; Internet **On**.
+3. Save Version → Save & Run All. Download `pilot_seed0_outputs.zip` from the Output tab.
+
+If Kaggle unpacked the zip, the zip's own checksum cannot be checked; the five CSV files, which are the data
+actually loaded, are still verified against the frozen SHA-256 values, and `log.txt` states which route was used.
 
 ## Statuses
 
