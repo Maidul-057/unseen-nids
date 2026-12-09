@@ -1,0 +1,78 @@
+{
+ "realised_norm_A1f": {
+  "0.05": {
+   "median": 0.06333908077643463,
+   "p99": 0.09960021713760348,
+   "outside_ball_pct": 99.44679688567135,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.1": {
+   "median": 0.13945086922212363,
+   "p99": 0.20518070193651072,
+   "outside_ball_pct": 99.86340663843737,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.2": {
+   "median": 0.2375868710944395,
+   "p99": 0.39277128814346185,
+   "outside_ball_pct": 99.48777489414014,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.5": {
+   "median": 0.5947873492191159,
+   "p99": 0.9202108123785251,
+   "outside_ball_pct": 99.54924190684332,
+   "nonmod_changed_pct": 0.0
+  },
+  "1.0": {
+   "median": 1.0081400972160686,
+   "p99": 1.458499630378114,
+   "outside_ball_pct": 97.4320448026226,
+   "nonmod_changed_pct": 0.0
+  },
+  "2.0": {
+   "median": 2.0063402588085193,
+   "p99": 2.5309143466399897,
+   "outside_ball_pct": 86.82557027728453,
+   "nonmod_changed_pct": 0.0
+  }
+ },
+ "violations_A2": {
+  "0.2": {
+   "Flow Bytes/s": 0.9602513317852752,
+   "Flow Packets/s": 0.9954924190684332,
+   "Fwd Packets/s": 0.9918043983062423,
+   "Bwd Packets/s": 0.9897554978828029,
+   "Fwd Packet Length Mean": 0.8410736238218822,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9339571096844693,
+   "Average Packet Size": 0.8913476736994022
+  },
+  "0.5": {
+   "Flow Bytes/s": 0.9807403360196695,
+   "Flow Packets/s": 0.9984974730228111,
+   "Fwd Packets/s": 0.996721759322497,
+   "Bwd Packets/s": 0.9908482447753039,
+   "Fwd Packet Length Mean": 0.9847015435049856,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9731594044529436,
+   "Average Packet Size": 0.9277712871967563
+  }
+ },
+ "dz_shares_A2": {
+  "0.2": {
+   "victim-dependent": 0.4745866776247522,
+   "costly": 0.3592618918123735,
+   "direct": 0.03731495767901833,
+   "unresolved": 0.12883647288385608
+  },
+  "0.5": {
+   "victim-dependent": 0.4555402160376574,
+   "costly": 0.38164822178137353,
+   "direct": 0.03839744541176405,
+   "unresolved": 0.12441411676920533
+  }
+ },
+ "eval_seconds": 112.69967889785767,
+ "projection_fallbacks_total": 0
+}

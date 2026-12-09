@@ -9,6 +9,8 @@ It is the pilot only; the full experiment is not run from here.
 | `pilot_run.py` | The stages, each resumable from files on Google Drive |
 | `pilot_seed0.ipynb` | Colab notebook that runs the stages in order (built by `make_notebook.py`) |
 | `pilot_seed0_kaggle.ipynb` | The same stages on Kaggle (T4); the dataset is read from a private Kaggle dataset |
+| `results/pilot-v1.1_seed0/` | The pilot run's outputs (gates, logs, tables, figures; no checkpoints) and `SUMMARY.md` |
+| `DIAGNOSTIC_G2.md`, `diagnostic_g2.py`, `diagnostic_g2_kaggle.ipynb` | Protocol (fixed before running) and code for diagnosing the G2 GATE-FAIL; descriptive only |
 | `tests/smoke_synthetic.py` | Software test on **synthetic** data only: every code path, assertion and resume. Its numbers mean nothing |
 | `../third_party/zaro/` | Zaro (2026) `experiment.py` and results file, MIT licence, pinned by SHA-256 |
 

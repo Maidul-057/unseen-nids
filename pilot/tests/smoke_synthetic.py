@@ -125,4 +125,15 @@ try:
     P.prepare_dataset(zp, os.path.join(tmp, "data"), pl.log); raise SystemExit("checksum not caught")
 except P.PilotError as e:
     print("checksum check fires:", str(e)[:60])
+# G2 diagnostic: once with the pilot checkpoints, once retraining
+P.SHA["zip"] = P.sha256_file(zp); P.SHA["monday.csv"] = P.sha256_file(os.path.join(tmp, "ex", "CICIDS2017_improved", "monday.csv"))
+import diagnostic_g2 as DG
+r1 = DG.run(pl2, os.path.join(tmp, "diag1"), search_root=out)
+assert all("pilot checkpoint" in v["source"] for v in r1["models"].values())
+assert all(v["abs_diff"] < 1e-9 for v in [{"abs_diff": abs(r1["models"][k]["threshold"] - pl2.thr[k])} for k in ("clean", "AT-0.5")])
+assert all(r1["D1_reproduction_pp"]["A2"][e]["diagnostic"] == DG.P.primary_mean_pp(DG.P.family_rates(
+    np.asarray(pl2.att["clean"][1][f"A2_{e}"], bool), pl2.fam_E)) for e in P.EPS_EVAL), "A2 not reproduced"
+r2 = DG.run(pl2, os.path.join(tmp, "diag2"), search_root=os.path.join(tmp, "nothing"))
+assert all("retrained" in v["source"] for v in r2["models"].values())
+print("diagnostic OK:", r1["D3_stalling_A2"], {k: r1["D4_clean"][k]["G2i_all"] for k in ("A2r", "A2r-best")})
 print("SMOKE TEST PASSED (synthetic data; numbers are meaningless)")

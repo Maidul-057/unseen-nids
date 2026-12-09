@@ -1,0 +1,22 @@
+{
+ "0.05": {
+  "max_dz": 0.05000000000000071,
+  "mean_max_dz": 0.05000000000000025,
+  "unchanged_flows_pct": 0.0
+ },
+ "0.2": {
+  "max_dz": 0.20000000000000107,
+  "mean_max_dz": 0.2000000000000002,
+  "unchanged_flows_pct": 0.0
+ },
+ "0.5": {
+  "max_dz": 0.5000000000000007,
+  "mean_max_dz": 0.5000000000000002,
+  "unchanged_flows_pct": 0.0
+ },
+ "2.0": {
+  "max_dz": 2.000000000000001,
+  "mean_max_dz": 2.0,
+  "unchanged_flows_pct": 0.0
+ }
+}
