@@ -18,7 +18,7 @@ import hashlib, importlib.util, json, os, sys, time, zipfile
 import numpy as np
 import pandas as pd
 
-PLAN_VERSION = "v1.0 + Amendments 1-3 (tag plan-v1.0-approved; DOI 10.5281/zenodo.24941650)"
+PLAN_VERSION = "v1.0 + Amendments 1-4 (Amendment 4: A2 redefined after the pilot G2 GATE-FAIL)"
 
 # ---------------------------------------------------------------- frozen constants
 SHA = {  # v1.0 s3.1, s11
@@ -450,9 +450,45 @@ def attack_a1_compliant(m, proj, X, eps, dev):
     return pgd(m, proj, X, eps, steps=10, alpha=eps / 4, random_start=False, restarts=1, every_step=False, gen=None, dev=dev)
 
 
-def attack_a2(m, proj, X, eps, dev, gen, steps=A2_STEPS, restarts=A2_RESTARTS):
+def attack_a2_v1(m, proj, X, eps, dev, gen, steps=A2_STEPS, restarts=A2_RESTARTS):
+    """A2 as defined up to Amendment 3 (full projection every step). Superseded by Amendment 4; kept for the record."""
     return pgd(m, proj, X, eps, steps=steps, alpha=2.5 * eps / steps, random_start=True, restarts=restarts,
                every_step=True, gen=gen, dev=dev)
+
+
+def attack_a2(m, proj, X, eps, dev, gen, steps=A2_STEPS, restarts=A2_RESTARTS, bs=4096):
+    """A2 as defined by Amendment 4 (= A2r-best of pilot/DIAGNOSTIC_G2.md): random start; each step moves in z
+    and is kept inside the eps-box and the continuous range [min(lo, x0), max(hi, x0)] on the modifiable subset;
+    after every step the iterate is fully projected (Amendment 1), scored, and the lowest-logit feasible point over
+    all steps and restarts is returned."""
+    import torch as T
+    mask = proj.mask
+    out = np.empty_like(X)
+    alpha = 2.5 * eps / steps
+    for i, j in _batches(len(X), bs):
+        x0 = T.tensor(X[i:j], dtype=T.float64, device=dev)
+        z0 = proj.toz(x0)
+        zL = T.where(mask, T.maximum(z0 - eps, proj.toz(T.minimum(proj.lo, x0))), z0)
+        zU = T.where(mask, T.minimum(z0 + eps, proj.toz(T.maximum(proj.hi, x0))), z0)
+        best_x, best_s = None, None
+        for _ in range(restarts):
+            u = (T.rand(x0.shape, generator=gen, dtype=T.float64).to(dev) * 2 - 1) * eps * mask
+            z = T.minimum(T.maximum(z0 + u, zL), zU)
+            for _ in range(steps):
+                z = z.detach().requires_grad_(True)
+                gz, = T.autograd.grad(m(z.float()).sum(), z)
+                z = T.minimum(T.maximum(z.detach() - alpha * gz.sign() * mask, zL), zU)
+                Xn = proj.project(z, x0, z0, eps)
+                with T.no_grad():
+                    s = m(proj.toz(Xn).float()).double()
+                if best_s is None:
+                    best_x, best_s = Xn.clone(), s
+                else:
+                    b = s < best_s
+                    best_x = T.where(b[:, None], Xn, best_x); best_s = T.where(b, s, best_s)
+        proj.check(best_x, x0, eps, "A2 output")
+        out[i:j] = best_x.cpu().numpy()
+    return out
 
 
 def attack_a3(m, proj, X, eps, dev, rng, passes=2):

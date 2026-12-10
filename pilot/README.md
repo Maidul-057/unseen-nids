@@ -1,6 +1,7 @@
 # Pilot (seed 0, 1D-CNN)
 
-Implements section 10 of `ANALYSIS_PLAN.md` (v1.0) as changed by `AMENDMENTS.md` (Amendments 1-3).
+Implements section 10 of `ANALYSIS_PLAN.md` (v1.0) as changed by `AMENDMENTS.md` (Amendments 1-3; Amendment 4,
+proposed after the pilot, redefines A2 only).
 It is the pilot only; the full experiment is not run from here.
 
 | File | What it is |
@@ -11,6 +12,8 @@ It is the pilot only; the full experiment is not run from here.
 | `pilot_seed0_kaggle.ipynb` | The same stages on Kaggle (T4); the dataset is read from a private Kaggle dataset |
 | `results/pilot-v1.1_seed0/` | The pilot run's outputs (gates, logs, tables, figures; no checkpoints) and `SUMMARY.md` |
 | `DIAGNOSTIC_G2.md`, `diagnostic_g2.py`, `diagnostic_g2_kaggle.ipynb` | Protocol (fixed before running) and code for diagnosing the G2 GATE-FAIL; descriptive only |
+| `results/diagnostic_g2/` | Output of the G2 diagnostic, unchanged |
+| `pilot_recheck_A4_kaggle.ipynb` | Amendment-4 re-check of G2-G4 and G6 on seed 0, reusing the pilot checkpoints (run once, after approval) |
 | `tests/smoke_synthetic.py` | Software test on **synthetic** data only: every code path, assertion and resume. Its numbers mean nothing |
 | `../third_party/zaro/` | Zaro (2026) `experiment.py` and results file, MIT licence, pinned by SHA-256 |
 

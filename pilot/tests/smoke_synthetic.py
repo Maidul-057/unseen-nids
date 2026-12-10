@@ -131,9 +131,22 @@ import diagnostic_g2 as DG
 r1 = DG.run(pl2, os.path.join(tmp, "diag1"), search_root=out)
 assert all("pilot checkpoint" in v["source"] for v in r1["models"].values())
 assert all(v["abs_diff"] < 1e-9 for v in [{"abs_diff": abs(r1["models"][k]["threshold"] - pl2.thr[k])} for k in ("clean", "AT-0.5")])
-assert all(r1["D1_reproduction_pp"]["A2"][e]["diagnostic"] == DG.P.primary_mean_pp(DG.P.family_rates(
-    np.asarray(pl2.att["clean"][1][f"A2_{e}"], bool), pl2.fam_E)) for e in P.EPS_EVAL), "A2 not reproduced"
 r2 = DG.run(pl2, os.path.join(tmp, "diag2"), search_root=os.path.join(tmp, "nothing"))
 assert all("retrained" in v["source"] for v in r2["models"].values())
 print("diagnostic OK:", r1["D3_stalling_A2"], {k: r1["D4_clean"][k]["G2i_all"] for k in ("A2r", "A2r-best")})
+# Amendment-4 re-check flow: reuse checkpoints and A2-free results, recompute attacks and gates
+import torch
+oa = os.path.join(tmp, "out_A4"); os.makedirs(oa)
+for d in ("checkpoints", "train_logs"):
+    shutil.copytree(os.path.join(out, d), os.path.join(oa, d))
+for f in ("thresholds.json", "clean_eval.json", "loao_clean.json", "split_indices.json"):
+    shutil.copy(os.path.join(out, f), oa)
+pa = R.Pilot(repo, zp, oa, data_dir=os.path.join(tmp, "data"))
+real = torch.cuda.is_available; torch.cuda.is_available = lambda: True; torch.cuda.get_device_name = lambda i=0: "CPU"
+pa.setup(); torch.cuda.is_available = real
+pa.data(); pa.projector_test(); pa.train_all_known(); thr = pa.thresholds()
+for v in P.VARIANTS:
+    assert P.threshold(P.logits(pa.models[v], pa.sp.to_z(pa.Xval), pa.Z.DEV)) == thr[v], v
+pa.clean_eval(); pa.loao_clean(); pa.attacks(); GA, _ = pa.gates(); pa.figures()
+print("re-check gates:", {g: GA[g]["status"] for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")})
 print("SMOKE TEST PASSED (synthetic data; numbers are meaningless)")

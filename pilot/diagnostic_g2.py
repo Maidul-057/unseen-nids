@@ -1,4 +1,4 @@
-"""Diagnostic for the pilot G2 GATE-FAIL. Protocol: pilot/DIAGNOSTIC_G2.md (fixed before running).
+"""Diagnostic for the pilot G2 GATE-FAIL (uses A2 as defined before Amendment 4, attack_a2_v1). Protocol: pilot/DIAGNOSTIC_G2.md (fixed before running).
 Descriptive only: nothing here is a gate or a study result. Uses the pilot's code unchanged."""
 import json, os, time
 import numpy as np
@@ -124,7 +124,7 @@ def run(pl, out_dir, search_root="/kaggle/input"):
     D1, det = {"A1c": {}, "A2": {}}, {}
     for eps in P.EPS_EVAL:
         det[("A1c", eps)] = score(mc, thc, P.attack_a1_compliant(mc, pl.proj, E, eps, dev))
-        det[("A2", eps)] = score(mc, thc, P.attack_a2(mc, pl.proj, E, eps, dev, gen))
+        det[("A2", eps)] = score(mc, thc, P.attack_a2_v1(mc, pl.proj, E, eps, dev, gen))
         for a in ("A1c", "A2"):
             D1[a][eps] = {"diagnostic": pm(det[(a, eps)]), "pilot": PILOT_DR[a][eps]}
     R["D1_reproduction_pp"] = D1
@@ -168,7 +168,7 @@ def run(pl, out_dir, search_root="/kaggle/input"):
     ma, tha = models["AT-0.5"]
     g5 = torch.Generator(device="cpu").manual_seed(P.SEED + 970)
     G4b = {"A1c": pm(score(ma, tha, P.attack_a1_compliant(ma, pl.proj, E, 2.0, dev))),
-           "A2": pm(score(ma, tha, P.attack_a2(ma, pl.proj, E, 2.0, dev, g5))), "pilot_A2": 17.1354481627078}
+           "A2": pm(score(ma, tha, P.attack_a2_v1(ma, pl.proj, E, 2.0, dev, g5))), "pilot_A2": 17.1354481627078}
     for mode, name in (("relaxed", "A2r"), ("best", "A2r-best")):
         Xa = pgd_diag(ma, pl.proj, E, 2.0, P.A2_STEPS, 2.5 * 2.0 / P.A2_STEPS, P.A2_RESTARTS, mode, g5, dev)
         G4b[name] = pm(score(ma, tha, Xa))
