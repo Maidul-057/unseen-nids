@@ -18,7 +18,8 @@ import hashlib, importlib.util, json, os, sys, time, zipfile
 import numpy as np
 import pandas as pd
 
-PLAN_VERSION = "v1.0 + Amendments 1-4 (Amendment 4: A2 redefined after the pilot G2 GATE-FAIL)"
+PLAN_VERSION = ("v1.0 + Amendments 1-3 (approved, tag plan-v1.0-approved); Amendment 4 PROPOSED, NOT APPROVED "
+                "(redefines A2 after the pilot G2 GATE-FAIL)")
 
 # ---------------------------------------------------------------- frozen constants
 SHA = {  # v1.0 s3.1, s11
@@ -557,12 +558,19 @@ def gate(status, **detail):
     return {"status": status, **detail}
 
 
-def evaluate_gates(res):
-    """res: dict assembled by the notebook from saved stage outputs. Returns {gate: {status, numbers...}}."""
+def evaluate_gates(res, mode="pilot", eps_p=None):
+    """res: dict assembled by the notebook from saved stage outputs. Returns {gate: {status, numbers...}}.
+    mode "pilot": all gates (v1.0 s10.2 as amended). mode "validation" (Amendment 4, A4.6): G2, G3, G4 and G6 on the
+    validation seed, with eps_p fixed by the seed-0 G5; G1 and G5 are not evaluated (their seed-0 values stand)."""
     G = {}
     G["G0"] = gate("PASS", note="all checksums, counts, hashes, disjointness, leakage and projection assertions held "
                                 "(any failure would have stopped the run as ERROR)",
                    projection_fallbacks=res["projection_fallbacks"])
+    if mode == "validation":
+        require(eps_p in (0.2, 0.5), "validation mode needs eps_p from the seed-0 G5")
+        G["G1"] = gate("NOT EVALUATED", note="seed-0 pilot value stands (PASS)")
+        G["G5"] = gate("NOT EVALUATED", note="seed-0 pilot value stands (PASS; primary eps 0.5)")
+        return _gates_attack(G, res, eps_p, blocking=("G0", "G2"))
 
     # G1 reproduction (v1.0 s10.2)
     ind = res["clean_in_dist_ALL"]
@@ -584,6 +592,10 @@ def evaluate_gates(res):
     G["G5"] = gate("PASS" if g5_pass else "GATE-FAIL", known_pp=K, AT05_drop_pp=round(drop, 3), test_fpr=fpr,
                    fpr_window_ok=fpr_ok, primary_eps=eps_p,
                    note="test-FPR window is a diagnostic; thresholds are never recalibrated (A1.4)")
+    return _gates_attack(G, res, eps_p, blocking=("G0", "G1", "G2"))
+
+
+def _gates_attack(G, res, eps_p, blocking):
     at, nz = f"AT-{eps_p}", f"noise-{eps_p}"
 
     # G2 (A2.3), clean model, equal-weight 4-family mean on E, pp
@@ -628,7 +640,8 @@ def evaluate_gates(res):
 
     # G6 (A3.3, A3.4): depends on G3 (AT-1.0 is only added if G3 is GATE-FAIL)
     G["G6"] = extrapolate_compute(res["times"], G["G3"]["status"], eps_p)
-    G["blocking_pass"] = all(G[g]["status"] == "PASS" for g in ("G0", "G1", "G2"))
+    G["blocking_pass"] = all(G[g]["status"] == "PASS" for g in blocking)
+    G["blocking_gates_checked"] = list(blocking)
     return G
 
 

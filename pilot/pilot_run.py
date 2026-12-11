@@ -19,9 +19,14 @@ def _load(path):
 
 
 class Pilot:
-    def __init__(self, repo_dir, zip_path, out_dir, data_dir="/content/data", csv_src=None):
-        """zip_path: the verified zip (Colab); or zip_path=None and csv_src=folder with the unpacked CSVs (Kaggle)."""
+    def __init__(self, repo_dir, zip_path, out_dir, data_dir="/content/data", csv_src=None, seed=None, variants=None):
+        """zip_path: the verified zip (Colab); or zip_path=None and csv_src=folder with the unpacked CSVs (Kaggle).
+        seed / variants: default to the pilot (seed 0, all five variants). The Amendment-4 validation run uses
+        seed 10 with clean, noise-0.5 and AT-0.5 (see AMENDMENTS.md, Amendment 4, A4.6)."""
         self.repo, self.zip, self.out, self.data_dir, self.csv_src = repo_dir, zip_path, out_dir, data_dir, csv_src
+        self.seed = P.SEED if seed is None else int(seed)
+        self.variants = list(P.VARIANTS) if variants is None else list(variants)
+        P.require(set(self.variants) <= set(P.VARIANTS) and "clean" in self.variants, f"bad variants {self.variants}")
         os.makedirs(out_dir, exist_ok=True)
         self.log = P.Logger(os.path.join(out_dir, "log.txt"))
         self.p = lambda *a: os.path.join(out_dir, *a)
@@ -31,8 +36,8 @@ class Pilot:
         import torch, sklearn
         commit = subprocess.run(["git", "-C", self.repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
         tag = subprocess.run(["git", "-C", self.repo, "describe", "--tags", "--exact-match"], capture_output=True, text=True).stdout.strip()
-        cfg = {"plan": P.PLAN_VERSION, "code_commit": commit, "code_tag": tag, "seed": P.SEED, "model": P.KIND,
-               "variants": P.VARIANTS, "eps_eval": P.EPS_EVAL, "rho": P.RHO, "at_steps": P.AT_STEPS,
+        cfg = {"plan": P.PLAN_VERSION, "code_commit": commit, "code_tag": tag, "seed": self.seed, "model": P.KIND,
+               "variants": self.variants, "eps_eval": P.EPS_EVAL, "rho": P.RHO, "at_steps": P.AT_STEPS,
                "a2": [P.A2_STEPS, P.A2_RESTARTS], "S_per_family": P.S_PER_FAMILY, "tol_z": P.TOL_Z}
         if os.path.exists(self.p("config.json")):
             old = _load(self.p("config.json"))
@@ -69,7 +74,7 @@ class Pilot:
             got = float(c[(c.scenario == "loao") & (c.family == f)].detection_rate.iloc[0])
             P.require(abs(got - v) < 5e-5, f"Zaro reference value mismatch (loao {f})")
         self.df, self.feats = P.load_data(self.Z, self.data_dir, self.log)
-        self.split = P.make_split(self.Z, self.df, self.feats, P.SEED, self.log)
+        self.split = P.make_split(self.Z, self.df, self.feats, self.seed, self.log)
         idx = {k: self.split[k].index.tolist() for k in ("btr", "bva", "bte")}
         idx.update({f"atr_{f}": self.split["atr"][f].index.tolist() for f in P.FAMS})
         idx.update({f"ate_{f}": self.split["ate"][f].index.tolist() for f in P.FAMS})
@@ -114,7 +119,7 @@ class Pilot:
     def train_all_known(self):
         import torch
         self.models, self.tlogs = {}, {}
-        for v in P.VARIANTS:
+        for v in self.variants:
             ck, tl = self.p("checkpoints", f"allknown_{v}.pt"), self.p("train_logs", f"allknown_{v}.json")
             if os.path.exists(ck) and os.path.exists(tl):
                 m = self.Z.NETS[P.KIND](self.Xtr.shape[1]).to(self.Z.DEV)
@@ -122,7 +127,7 @@ class Pilot:
                 self.models[v], self.tlogs[v] = m, _load(tl)
                 self.log(f"loaded checkpoint {v}")
                 continue
-            m, tlog = P.train_variant(self.Z, self.sp, self.proj, self.Xtr, self.ytr, P.SEED, v, self.log)
+            m, tlog = P.train_variant(self.Z, self.sp, self.proj, self.Xtr, self.ytr, self.seed, v, self.log)
             if v.startswith("AT"):
                 tlog["bug_check_passed"] = P.at_bug_check(tlog)
                 P.require(tlog["bug_check_passed"], f"AT bug check failed for {v} (A1.1): adversarial loss did not fall")
@@ -134,10 +139,10 @@ class Pilot:
     def thresholds(self):
         path = self.p("thresholds.json")
         if os.path.exists(path):
-            self.thr = {k: v for k, v in _load(path).items() if k in P.VARIANTS}
+            self.thr = {k: v for k, v in _load(path).items() if k in self.variants}
             self.log("thresholds loaded (frozen)"); return self.thr
         Zval = self.sp.to_z(self.Xval)
-        self.thr = {v: P.threshold(P.logits(self.models[v], Zval, self.Z.DEV)) for v in P.VARIANTS}
+        self.thr = {v: P.threshold(P.logits(self.models[v], Zval, self.Z.DEV)) for v in self.variants}
         blob = json.dumps(self.thr, sort_keys=True)
         _dump({**self.thr, "_sha256": P.sha256_text([blob]), "_frozen_at": time.strftime("%Y-%m-%d %H:%M:%S")}, path)
         self.log("thresholds frozen", self.thr)
@@ -153,7 +158,7 @@ class Pilot:
         ZE, Zb = self.sp.to_z(self.E), self.sp.to_z(self.Xb)
         attempted = np.char.find(self.raw_b.astype(str), "Attempted") >= 0
         out = {}
-        for v in P.VARIANTS:
+        for v in self.variants:
             sE, sb = P.logits(self.models[v], ZE, self.Z.DEV), P.logits(self.models[v], Zb, self.Z.DEV)
             det, fp = sE >= self.thr[v], sb >= self.thr[v]
             rates = P.family_rates(det, self.fam_E)
@@ -184,7 +189,7 @@ class Pilot:
             Xtr, ytr = P.fold_training(self.split, fams, held=held)
             spL = self.Z.Space(Xtr, self.feats)
             projL = P.Projector(spL, self.Z.DEV)
-            m, tlog = P.train_variant(self.Z, spL, projL, Xtr, ytr, P.SEED, "clean", self.log)   # CLEAN ONLY
+            m, tlog = P.train_variant(self.Z, spL, projL, Xtr, ytr, self.seed, "clean", self.log)   # CLEAN ONLY
             th = P.threshold(P.logits(m, spL.to_z(self.Xval), self.Z.DEV))
             Xh = self.split["ate"][held][self.feats].to_numpy(np.float64)
             dh = P.logits(m, spL.to_z(Xh), self.Z.DEV) >= th
@@ -208,19 +213,21 @@ class Pilot:
         if os.path.exists(Spath):
             S = np.array(_load(Spath)["S"])
         else:
-            S = P.draw_subset_S(self.fam_E, P.SEED)
+            S = P.draw_subset_S(self.fam_E, self.seed)
             _dump({"S": S.tolist(), "drawn_before_attacks": True}, Spath)   # A1.3
         self.S = S
         os.makedirs(self.p("attacks"), exist_ok=True)
         self.att = {}
-        for v in P.VARIANTS:
+        for v in self.variants:
             jpath, npath = self.p("attacks", f"{v}.json"), self.p("attacks", f"{v}.npz")
             if os.path.exists(jpath) and os.path.exists(npath):
                 self.att[v] = (_load(jpath), dict(np.load(npath))); continue
             m, thr, dev = self.models[v], self.thr[v], self.Z.DEV
             score = lambda X: P.logits(m, self.sp.to_z(X), dev) >= thr
-            gen = torch.Generator(device="cpu").manual_seed(P.SEED + 900)
-            rng = np.random.default_rng(P.SEED + 901)
+            gen = torch.Generator(device="cpu").manual_seed(self.seed + 900)
+            gen_v1 = torch.Generator(device="cpu").manual_seed(self.seed + 910)
+            secs = {"A2v1": 0.0, "A2": 0.0}
+            rng = np.random.default_rng(self.seed + 901)
             t0 = time.time()
             det, meta = {}, {"realised_norm_A1f": {}, "violations_A2": {}, "dz_shares_A2": {}}
             clean_det = score(self.E)
@@ -232,8 +239,12 @@ class Pilot:
                                                   "nonmod_changed_pct": float(nm.mean() * 100)}
                 det[f"A1f_{eps}"] = score(Xf)
                 det[f"A1c_{eps}"] = score(P.attack_a1_compliant(m, self.proj, self.E, eps, dev))
-                Xa2 = P.attack_a2(m, self.proj, self.E, eps, dev, gen)
+                ta = time.time()
+                det[f"A2v1_{eps}"] = score(P.attack_a2_v1(m, self.proj, self.E, eps, dev, gen_v1))   # original A2 (A4.5)
+                secs["A2v1"] += time.time() - ta; ta = time.time()
+                Xa2 = P.attack_a2(m, self.proj, self.E, eps, dev, gen)                             # corrected A2 (A4.4)
                 det[f"A2_{eps}"] = score(Xa2)
+                secs["A2"] += time.time() - ta
                 if eps in (0.2, 0.5):
                     meta["violations_A2"][eps] = self.sp.violations(Xa2.copy())
                     ev = clean_det & ~det[f"A2_{eps}"]
@@ -241,6 +252,7 @@ class Pilot:
             for eps in P.EPS_A3:
                 det[f"A3S_{eps}"] = score(P.attack_a3(m, self.proj, self.E[S], eps, dev, rng))
             meta["eval_seconds"] = time.time() - t0
+            meta["seconds_by_A2_definition"] = secs
             if v == "clean":   # G2(ii), pilot only
                 det["A2x2_0.5"] = score(P.attack_a2(m, self.proj, self.E, 0.5, dev, gen, steps=2 * P.A2_STEPS,
                                                     restarts=2 * P.A2_RESTARTS))
@@ -256,7 +268,8 @@ class Pilot:
         fam, S = self.fam_E, self.S
         pm = lambda d, idx=None: P.primary_mean_pp(P.family_rates(d if idx is None else d[idx], fam if idx is None else fam[idx]))
         R2_E, R2_S, R3_S, A1c, A2, A1f = {}, {}, {}, {}, {}, {}
-        for v in P.VARIANTS:
+        O2_E, O3_S, A2v1 = {}, {}, {}       # original analysis: worst case over {A1c, original A2} (+A3 on S), A4.5
+        for v in self.variants:
             meta, det = self.att[v]
             det = {k: np.asarray(x, bool) for k, x in det.items()}
             R2_E[v] = {e: pm(det[f"A1c_{e}"] & det[f"A2_{e}"]) for e in P.EPS_EVAL}
@@ -266,40 +279,76 @@ class Pilot:
             A1c[v] = {e: pm(det[f"A1c_{e}"]) for e in P.EPS_EVAL}
             A2[v] = {e: pm(det[f"A2_{e}"]) for e in P.EPS_EVAL}
             A1f[v] = {e: pm(det[f"A1f_{e}"]) for e in P.EPS_EVAL}
+            if f"A2v1_{P.EPS_EVAL[0]}" in det:
+                O2_E[v] = {e: pm(det[f"A1c_{e}"] & det[f"A2v1_{e}"]) for e in P.EPS_EVAL}
+                O3_S[v] = {e: P.primary_mean_pp(P.family_rates((det[f"A1c_{e}"] & det[f"A2v1_{e}"])[S] & det[f"A3S_{e}"], fam[S]))
+                           for e in P.EPS_A3}
+                A2v1[v] = {e: pm(det[f"A2v1_{e}"]) for e in P.EPS_EVAL}
         clean_det = np.asarray(self.att["clean"][1]["A2x2_0.5"], bool)
         times = {"t_clean": float(np.mean([self.tlogs["clean"]["seconds"]] + self.loao["train_seconds"])),
-                 "t_noise": float(np.mean([self.tlogs[v]["seconds"] for v in P.VARIANTS if v.startswith("noise")])),
-                 "t_at": float(np.mean([self.tlogs[v]["seconds"] for v in P.VARIANTS if v.startswith("AT")])),
-                 "t_eval": float(np.mean([self.att[v][0]["eval_seconds"] for v in P.VARIANTS]))}
+                 "t_noise": float(np.mean([self.tlogs[v]["seconds"] for v in self.variants if v.startswith("noise")])),
+                 "t_at": float(np.mean([self.tlogs[v]["seconds"] for v in self.variants if v.startswith("AT")])),
+                 "t_eval": float(np.mean([self.att[v][0]["eval_seconds"] for v in self.variants]))}
         res = {"projection_fallbacks": self.proj.fallbacks,
                "clean_in_dist_ALL": self.ce["clean"]["in_dist_ALL"],
                "clean_loao": {f: self.loao["folds"][f]["detection"] for f in P.FAMS},
-               "known_detection_pp": {v: self.ce[v]["known_pp"] for v in P.VARIANTS},
-               "test_fpr": {v: self.ce[v]["test_fpr"] for v in P.VARIANTS},
+               "known_detection_pp": {v: self.ce[v]["known_pp"] for v in self.variants},
+               "test_fpr": {v: self.ce[v]["test_fpr"] for v in self.variants},
                "DR_A1c": A1c["clean"], "DR_A2": A2["clean"], "DR_A2x2_0.5": pm(clean_det),
-               "R2_S": R2_S, "R3_S": R3_S, "DR_A2_E_eps2": {v: A2[v][2.0] for v in P.VARIANTS},
-               "at_bug_check": {v: self.tlogs[v].get("bug_check_passed") for v in P.VARIANTS if v.startswith("AT")},
+               "R2_S": R2_S, "R3_S": R3_S, "DR_A2_E_eps2": {v: A2[v][2.0] for v in self.variants},
+               "at_bug_check": {v: self.tlogs[v].get("bug_check_passed") for v in self.variants if v.startswith("AT")},
                "times": times}
         G = P.evaluate_gates(res)
         tables = {"R2_E_pp": R2_E, "R2_S_pp": R2_S, "R3_S_pp": R3_S, "A1c_pp": A1c, "A2_pp": A2,
                   "A1_faithful_pp_comparability_only": A1f}
+        if A2v1:
+            tables.update({"ORIGINAL_ANALYSIS_R2_E_pp": O2_E, "ORIGINAL_ANALYSIS_R3_S_pp": O3_S, "ORIGINAL_A2_pp": A2v1})
         _dump({"plan": P.PLAN_VERSION, "gates": G, "metrics": res, "tables": tables}, self.p("gates.json"))
         os.makedirs(self.p("tables"), exist_ok=True)
         for name, tab in tables.items():
             pd.DataFrame(tab).to_csv(self.p("tables", f"{name}.csv"))
         pd.DataFrame({v: {"known_pp": self.ce[v]["known_pp"], "test_fpr": self.ce[v]["test_fpr"], "auroc": self.ce[v]["auroc"]}
-                      for v in P.VARIANTS}).T.to_csv(self.p("tables", "clean_detection.csv"))
+                      for v in self.variants}).T.to_csv(self.p("tables", "clean_detection.csv"))
         pd.DataFrame(self.loao["folds"]).T.to_csv(self.p("tables", "clean_heldout_G1.csv"))
         self.G, self.tables = G, tables
         self.log("GATES", {g: G[g]["status"] for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")})
         return G, tables
+
+    def validation_gates(self, eps_p=0.5, seed0_g3_status=None):
+        """Amendment 4, A4.6: binding G2, G3, G4 and G6 on the validation seed. G0's assertions run as always;
+        G1 and G5 are not evaluated here (their seed-0 values stand); eps_p is fixed by the seed-0 G5."""
+        P.require(not os.path.exists(self.p("validation_gates.json")), "validation gates already computed: run once only")
+        P.require({"clean", f"noise-{eps_p}", f"AT-{eps_p}"} <= set(self.variants), "validation needs clean, noise and AT at eps_p")
+        fam, S = self.fam_E, self.S
+        pm = lambda d, idx=None: P.primary_mean_pp(P.family_rates(d if idx is None else d[idx], fam if idx is None else fam[idx]))
+        dets = {v: {k: np.asarray(x, bool) for k, x in self.att[v][1].items()} for v in self.variants}
+        R2_S = {v: {e: pm(d[f"A1c_{e}"] & d[f"A2_{e}"], S) for e in P.EPS_A3} for v, d in dets.items()}
+        R3_S = {v: {e: P.primary_mean_pp(P.family_rates((d[f"A1c_{e}"] & d[f"A2_{e}"])[S] & d[f"A3S_{e}"], fam[S]))
+                    for e in P.EPS_A3} for v, d in dets.items()}
+        A1c = {e: pm(dets["clean"][f"A1c_{e}"]) for e in P.EPS_EVAL}
+        A2 = {v: {e: pm(d[f"A2_{e}"]) for e in P.EPS_EVAL} for v, d in dets.items()}
+        times = {"t_clean": float(self.tlogs["clean"]["seconds"]),
+                 "t_noise": float(np.mean([self.tlogs[v]["seconds"] for v in self.variants if v.startswith("noise")])),
+                 "t_at": float(np.mean([self.tlogs[v]["seconds"] for v in self.variants if v.startswith("AT")])),
+                 "t_eval": float(np.mean([self.att[v][0]["eval_seconds"] for v in self.variants]))}
+        res = {"projection_fallbacks": self.proj.fallbacks, "DR_A1c": A1c, "DR_A2": A2["clean"],
+               "DR_A2x2_0.5": pm(dets["clean"]["A2x2_0.5"]), "R2_S": R2_S, "R3_S": R3_S,
+               "DR_A2_E_eps2": {v: A2[v][2.0] for v in self.variants},
+               "at_bug_check": {v: self.tlogs[v].get("bug_check_passed") for v in self.variants if v.startswith("AT")},
+               "times": times}
+        G = P.evaluate_gates(res, mode="validation", eps_p=eps_p)
+        _dump({"plan": P.PLAN_VERSION, "seed": self.seed, "binding": True, "gates": G, "metrics": res},
+              self.p("validation_gates.json"))
+        self.G = G
+        self.log("VALIDATION GATES (binding, A4.6)", {g: G[g]["status"] for g in ("G0", "G2", "G3", "G4", "G6")})
+        return G
 
     def figures(self):
         import matplotlib; matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         os.makedirs(self.p("figures"), exist_ok=True)
         fig, ax = plt.subplots(figsize=(7, 4.5))
-        for v in P.VARIANTS:
+        for v in self.variants:
             ax.plot(P.EPS_EVAL, [self.tables["R2_E_pp"][v][e] for e in P.EPS_EVAL], marker="o", label=v)
         ax.set_xscale("log"); ax.set_xlabel("ε (standardised signed-log units, L∞)")
         ax.set_ylabel("Detection after attack, % (mean of 4 primary families)")

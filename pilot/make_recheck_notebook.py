@@ -1,4 +1,5 @@
-"""Builds pilot_recheck_A4_kaggle.ipynb: the Amendment-4 re-check of G2-G4 and G6 on seed 0
+"""Builds pilot_recheck_A4_kaggle.ipynb: a NON-BINDING implementation check of the Amendment-4 code on seed 0
+(Amendment 4, A4.6). Binding gates come only from the validation seed (make_validation_notebook.py).
 (run: python pilot/make_recheck_notebook.py)."""
 import json, os
 
@@ -13,17 +14,19 @@ def add(kind, text):
     cells.append(c)
 
 add("markdown", f"""
-# Pilot re-check under Amendment 4 (seed 0, 1D-CNN, Kaggle T4)
+# NON-BINDING implementation check of the Amendment-4 code on seed 0 (Kaggle T4)
 
-Code: tag `{TAG}`. Amendment 4 (AMENDMENTS.md) redefines A2 only. This run reuses the pilot's checkpoints,
-thresholds, clean results and held-out results (G0, G1, G5 do not involve A2) and recomputes every attack and the
-gates. **Run once**; its statuses are final for the pilot. Inputs: the dataset **and** the pilot notebook's output.
-Accelerator **GPU T4 x2**, Internet **On**. Run with Save Version → Save & Run All.
+**Amendment 4 is PROPOSED, NOT APPROVED. Do not run this before approval.**
+Code: tag `{TAG}` (created only after approval). This notebook re-runs every attack on the pilot's own seed-0
+checkpoints. Because seed 0 is the data on which the corrected A2 was chosen, its gate values are **not binding**
+(Amendment 4, A4.6): they only show that the code runs and reproduces the diagnostic. The binding G2, G3, G4 and G6
+come from the validation seed 10 (`validation_seed10_kaggle.ipynb`). The pilot's G2 stays GATE-FAIL on record.
+Inputs: the dataset **and** the pilot notebook's output. Accelerator **GPU T4 x2**, Internet **On**.
 """)
 add("code", f"""
 CODE_TAG = "{TAG}"
 REPO_DIR = "/tmp/unseen-nids"
-OUT_DIR  = "/kaggle/working/pilot_seed0_A4"
+OUT_DIR  = "/kaggle/working/implcheck_seed0_A4_NONBINDING"
 DATA_DIR = "/tmp/data"
 
 import os, subprocess, sys, shutil
@@ -78,7 +81,7 @@ def stage(name, fn):
         with open(os.path.join(OUT_DIR, "errors", f"{name}.json"), "w") as f:
             json.dump({"stage": name, "status": "ERROR", "kind": kind, "message": str(e),
                        "traceback": traceback.format_exc()}, f, indent=1)
-        shutil.make_archive("/kaggle/working/pilot_seed0_A4_outputs", "zip", OUT_DIR)
+        shutil.make_archive("/kaggle/working/implcheck_seed0_A4_NONBINDING_outputs", "zip", OUT_DIR)
         raise SystemExit(f"ERROR in stage '{name}' ({kind}): {e}")
 
 pl = R.Pilot(REPO_DIR, ZIP_PATH, OUT_DIR, data_dir=DATA_DIR, csv_src=CSV_SRC)
@@ -100,13 +103,16 @@ G, T = stage("gates", pl.gates)
 stage("figures", pl.figures)
 """)
 add("code", """
+print("NON-BINDING implementation check (Amendment 4, A4.6): these statuses decide nothing.")
+with open(os.path.join(OUT_DIR, "NON_BINDING.txt"), "w") as f:
+    f.write("Seed-0 implementation check under Amendment 4. Not binding (A4.6). Binding gates: validation seed 10.\n")
 for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6"):
-    print(g, G[g]["status"])
+    print(g, G[g]["status"], "(non-binding)")
 print()
 for g in ("G2", "G3", "G4", "G6"):
     print(g, json.dumps(G[g], default=str)[:1500], "\\n")
-print("Blocking gates (G0-G2) all PASS:", G["blocking_pass"])
-shutil.make_archive("/kaggle/working/pilot_seed0_A4_outputs", "zip", OUT_DIR)
+print("(non-binding) blocking gates all PASS:", G["blocking_pass"])
+shutil.make_archive("/kaggle/working/implcheck_seed0_A4_NONBINDING_outputs", "zip", OUT_DIR)
 """)
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                    "language_info": {"name": "python"},

@@ -1,0 +1,123 @@
+{
+ "t_new_A2_6eps_s": 152.0,
+ "t_eval_both_s": 264.0671896457672,
+ "pilot_measured_s": {
+  "t_clean": 21.861232893807546,
+  "t_noise": 39.84922540187836,
+  "t_at": 195.12977588176727,
+  "t_eval": 112.06718964576721
+ },
+ "scenarios": {
+  "pilot plan (original A2 only) | G3 PASS": {
+   "status": "PASS",
+   "estimated_T4_hours_full_plan": 13.98,
+   "budget": 15.0,
+   "by_block_hours": {
+    "CNN primary (10 seeds x 5 folds x clean/noise/AT at eps_p)": 4.5,
+    "CNN secondary variants (5 seeds x 7 folds x noise/AT at other eps)": 2.6,
+    "CNN Botnet/WebAttack folds, primary variants (5 seeds)": 0.71,
+    "MLP (5 seeds x 7 folds x 5 variants)": 5.56,
+    "Temporal check (1 seed, clean + AT-eps_p, 5 folds)": 0.3,
+    "30-feature sensitivity (A2 only, clean + AT, 10 seeds)": 0.31
+   },
+   "cuts_needed_in_order": [],
+   "hours_after_cuts": 13.98,
+   "fits_after_cuts": true,
+   "measured_seconds": {
+    "t_clean": 21.861232893807546,
+    "t_noise": 39.84922540187836,
+    "t_at": 195.12977588176727,
+    "t_eval": 112.06718964576721
+   },
+   "primary_eps": 0.5,
+   "assumptions": "MLP training/eval time <= 1D-CNN; RF on CPU, not counted; attack-eval time from the pilot"
+  },
+  "pilot plan (original A2 only) | G3 GATE-FAIL": {
+   "status": "GATE-FAIL",
+   "estimated_T4_hours_full_plan": 16.58,
+   "budget": 15.0,
+   "by_block_hours": {
+    "CNN primary (10 seeds x 5 folds x clean/noise/AT at eps_p)": 4.5,
+    "CNN secondary variants (5 seeds x 7 folds x noise/AT at other eps)": 2.6,
+    "CNN Botnet/WebAttack folds, primary variants (5 seeds)": 0.71,
+    "MLP (5 seeds x 7 folds x 5 variants)": 5.56,
+    "Temporal check (1 seed, clean + AT-eps_p, 5 folds)": 0.3,
+    "30-feature sensitivity (A2 only, clean + AT, 10 seeds)": 0.31,
+    "AT-1.0 + noise-1.0 (5 seeds x 7 folds)": 2.6
+   },
+   "cuts_needed_in_order": [
+    "drop AT-1.0"
+   ],
+   "hours_after_cuts": 13.98,
+   "fits_after_cuts": true,
+   "measured_seconds": {
+    "t_clean": 21.861232893807546,
+    "t_noise": 39.84922540187836,
+    "t_at": 195.12977588176727,
+    "t_eval": 112.06718964576721
+   },
+   "primary_eps": 0.5,
+   "assumptions": "MLP training/eval time <= 1D-CNN; RF on CPU, not counted; attack-eval time from the pilot"
+  },
+  "Amendment 4 (both A2 definitions) | G3 PASS": {
+   "status": "GATE-FAIL",
+   "estimated_T4_hours_full_plan": 17.15,
+   "budget": 15.0,
+   "by_block_hours": {
+    "CNN primary (10 seeds x 5 folds x clean/noise/AT at eps_p)": 5.77,
+    "CNN secondary variants (5 seeds x 7 folds x noise/AT at other eps)": 3.02,
+    "CNN Botnet/WebAttack folds, primary variants (5 seeds)": 0.71,
+    "MLP (5 seeds x 7 folds x 5 variants)": 6.62,
+    "Temporal check (1 seed, clean + AT-eps_p, 5 folds)": 0.3,
+    "30-feature sensitivity (A2 only, clean + AT, 10 seeds)": 0.73
+   },
+   "cuts_needed_in_order": [
+    "drop AT-1.0",
+    "drop 30-feature sensitivity",
+    "drop temporal check",
+    "MLP to 3 seeds"
+   ],
+   "hours_after_cuts": 13.47,
+   "fits_after_cuts": true,
+   "measured_seconds": {
+    "t_clean": 21.861232893807546,
+    "t_noise": 39.84922540187836,
+    "t_at": 195.12977588176727,
+    "t_eval": 264.0671896457672
+   },
+   "primary_eps": 0.5,
+   "assumptions": "MLP training/eval time <= 1D-CNN; RF on CPU, not counted; attack-eval time from the pilot"
+  },
+  "Amendment 4 (both A2 definitions) | G3 GATE-FAIL": {
+   "status": "GATE-FAIL",
+   "estimated_T4_hours_full_plan": 20.17,
+   "budget": 15.0,
+   "by_block_hours": {
+    "CNN primary (10 seeds x 5 folds x clean/noise/AT at eps_p)": 5.77,
+    "CNN secondary variants (5 seeds x 7 folds x noise/AT at other eps)": 3.02,
+    "CNN Botnet/WebAttack folds, primary variants (5 seeds)": 0.71,
+    "MLP (5 seeds x 7 folds x 5 variants)": 6.62,
+    "Temporal check (1 seed, clean + AT-eps_p, 5 folds)": 0.3,
+    "30-feature sensitivity (A2 only, clean + AT, 10 seeds)": 0.73,
+    "AT-1.0 + noise-1.0 (5 seeds x 7 folds)": 3.02
+   },
+   "cuts_needed_in_order": [
+    "drop AT-1.0",
+    "drop 30-feature sensitivity",
+    "drop temporal check",
+    "MLP to 3 seeds"
+   ],
+   "hours_after_cuts": 13.47,
+   "fits_after_cuts": true,
+   "measured_seconds": {
+    "t_clean": 21.861232893807546,
+    "t_noise": 39.84922540187836,
+    "t_at": 195.12977588176727,
+    "t_eval": 264.0671896457672
+   },
+   "primary_eps": 0.5,
+   "assumptions": "MLP training/eval time <= 1D-CNN; RF on CPU, not counted; attack-eval time from the pilot"
+  }
+ },
+ "validation_run_h": 0.29140050086520963
+}

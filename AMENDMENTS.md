@@ -485,77 +485,176 @@ This is a record of approval, not an amendment. It changes nothing in the plan.
 
 ---
 
-## Amendment 4 — after the pilot: G2 GATE-FAIL and the definition of A2 (2026-12-11)
+## Amendment 4 — after the pilot: G2 GATE-FAIL and the definition of A2 (2026-12-11; revised 2026-12-11)
 
-Status: **proposed and awaiting the authors' approval.** Written after the pilot (seed 0) and after a diagnostic
-whose protocol was fixed before it was run. Unlike Amendments 1–3, this amendment is written **with knowledge of
-pilot results**; this is stated so that readers can weigh it accordingly.
+**Status: PROPOSED — NOT APPROVED.** It requires review and approval by the authors, including the academic
+supervisor, before any part of it is used. Until then the plan in force is v1.0 + Amendments 1–3 (tag
+`plan-v1.0-approved`). This revision implements the eight mandatory corrections of an independent audit of the
+first draft (draft: commit `5d1e7a7`, tag `plan-v1.0-amend-4`).
 
-### A4.1 — What happened
+**Written with knowledge of pilot results.** Unlike Amendments 1–3, this amendment was written after the pilot
+(seed 0) and after a diagnostic on the pilot's data. Readers should weigh it accordingly.
 
-The pilot (code `pilot-v1.1`, Kaggle T4; record in `pilot/results/pilot-v1.1_seed0/`) gave G0 PASS, G1 PASS,
-**G2 GATE-FAIL** (blocking), G3 PASS, G4 GATE-FAIL, G5 PASS, G6 PASS.
-G2(i) failed at ε = 0.5 only: DR_A2 = 31.72 % against DR_A1c = 30.42 % (+1.31 pp; the limit is +0.5 pp).
-G2(ii) passed (0.13 pp) and G2(iii) passed (0.50 %). G4(b) failed: A2 at ε = 2.0 left 17.14 % detection on AT-0.5 (limit < 10 %).
+### A4.1 — The pilot result, recorded permanently
+
+The pilot (code `pilot-v1.1`, Kaggle T4; `pilot/results/pilot-v1.1_seed0/`) gave: G0 PASS, G1 PASS,
+**G2 GATE-FAIL**, G3 PASS, G4 GATE-FAIL, G5 PASS, G6 PASS.
+- G2(i) failed at ε = 0.5 only: DR_A2 = 31.72 % vs DR_A1c = 30.42 % (+1.31 pp; limit +0.5 pp). G2(ii) passed
+  (0.13 pp < 2) and G2(iii) passed (0.50 % < 10).
+- G4(b) failed: A2 at ε = 2.0 left 17.14 % detection on AT-0.5 (limit < 10 %).
+
+**The pilot's G2 status is GATE-FAIL and stays GATE-FAIL.** No later run changes this record. A later PASS under the
+corrected attack is a separate result and is reported as such.
 v1.0 §10.3 fixes the response to a G2 failure: strengthen the attack (more restarts, or a constraint-aware attack)
 and record it as an amendment, without weakening the criterion.
 
 ### A4.2 — Diagnostic and its result
 
-Protocol: `pilot/DIAGNOSTIC_G2.md` (committed under tag `pilot-v1.2` before the run). It used the pilot's own
-checkpoints; thresholds and the pilot's A1c and A2 values were reproduced exactly (D1).
-Output: `diag_g2_outputs.zip`, SHA-256 4abb6fc40c501774668e0d6495bcd278ef2a258250b6097c864e93ab9a70847e;
-copied unchanged to `pilot/results/diagnostic_g2/`.
+Protocol: `pilot/DIAGNOSTIC_G2.md`, committed under tag `pilot-v1.2` (commit `96a7987`, 2026-12-09) before the
+diagnostic ran on 2026-12-10. It used the pilot's own checkpoints; thresholds and the pilot's A1c and A2 values
+were reproduced exactly (D1). Output: `diag_g2_outputs.zip` (SHA-256
+4abb6fc40c501774668e0d6495bcd278ef2a258250b6097c864e93ab9a70847e), copied unchanged to `pilot/results/diagnostic_g2/`.
 
-| Clean 1D-CNN, detection after attack (pp) | ε 0.05 | 0.1 | 0.2 | 0.5 | 1.0 | 2.0 |
+| Clean 1D-CNN, seed 0, detection after attack (pp) | ε 0.05 | 0.1 | 0.2 | 0.5 | 1.0 | 2.0 |
 |---|---|---|---|---|---|---|
 | A1c | 99.83 | 99.73 | 98.20 | 30.42 | 1.40 | 0.99 |
-| A2 (up to Amendment 3) | 99.84 | 99.73 | 98.54 | 31.72 | 1.40 | 0.50 |
+| Original A2 (v1.0 §7.3 as kept by A2.3) | 99.84 | 99.73 | 98.54 | 31.72 | 1.40 | 0.50 |
 | A2r | 99.83 | 99.73 | 98.06 | 26.03 | 1.40 | 0.42 |
 | A2r-best | 99.83 | 99.73 | 98.11 | 25.89 | 1.38 | 0.40 |
 
-On AT-0.5 at ε = 2.0 (the G4(b) quantity): A1c 67.54, A2 17.40, A2r 11.15, A2r-best 9.38 (pp).
+On AT-0.5 at ε = 2.0 (the G4(b) quantity): A1c 67.54, original A2 17.40, A2r 11.15, A2r-best 9.38 (pp).
 
-- **The protocol's hypothesis was not supported.** It proposed that A2 stalls because rounding undoes its small steps.
-  D3 found no stalling: the projected point changed in 98.9 % (ε 0.2) and ≈100 % (ε 0.5) of steps, and no flow stayed
-  at its start. The reason why per-step full projection weakens A2 is therefore **not established**.
-- **Both constraint-aware variants satisfied G2(i) at all four ε and G2(iii).** They are at least as strong as the old A2
-  at every ε on the clean model and on AT-0.5 at ε 2.0.
-- D2 showed that A1c and the old A2 evade partly different flows (e.g. DDoS: 353 flows evaded only by A1c, 248 only by A2).
+- **The protocol's hypothesis was not supported.** It proposed that A2 stalls because rounding undoes its small
+  steps. D3 found no stalling: the projected point changed in 98.9 % (ε 0.2) and ≈100 % (ε 0.5) of steps, and no flow
+  stayed at its start. **Why the original A2 was weaker is not established.** D2 shows that A1c and the original A2
+  evaded partly different flows (e.g. DDoS: 353 flows evaded only by A1c, 248 only by A2), which is also consistent
+  with optimiser variance rather than a systematic defect.
+- Both constraint-aware variants satisfied G2(i) at all four ε, and G2(iii), **on seed 0**.
 
-### A4.3 — A case the protocol did not cover
+### A4.3 — The uncovered case, and what kind of change this is
 
-`DIAGNOSTIC_G2.md` specified what to do if stalling was found **and** a variant passed (adopt it), and if no variant
-passed (move to CAPGD). It did not specify the observed case: **no stalling, but both variants pass.**
-This amendment proposes to adopt the variant anyway, for these reasons:
-1. The action fixed in v1.0 §10.3 is to strengthen the attack with a constraint-aware method; it does not depend on
-   knowing the mechanism.
-2. The new attack is stronger than the old one at every ε measured, so it can only lower measured robustness. It works
-   against, not for, a finding that adversarial training helps.
-3. The choice between the two variants ("A2r-best if both pass") was fixed in the protocol before any result.
-The alternative, CAPGD (Simonetto et al., 2024), stays available if the authors prefer it; it would need a new
-implementation and its own pilot check.
+`DIAGNOSTIC_G2.md` covered "stalling found and a variant passes" (adopt it) and "no variant passes" (move to CAPGD).
+It did not cover the observed case: **no stalling, but both variants pass.** A2r-best is proposed because:
+1. v1.0 §10.3 prescribes strengthening the attack with a constraint-aware method; this does not depend on knowing
+   the mechanism.
+2. On seed 0 it is at least as strong as the original A2 at every ε measured, so it can only lower measured
+   robustness.
+3. "A2r-best if both pass" was fixed in the protocol before any diagnostic result existed.
 
-### A4.4 — New definition of A2 (replaces the A2 definition of v1.0 §7.3 as kept by A2.3)
+**Classification.** This is mainly a technical correction of the measuring instrument that v1.0 §10.3 anticipated.
+It also has outcome-dependent elements, which are contained as follows:
+- The attack was chosen on seed 0's test set E. So seed-0 gate values under the new attack cannot serve as
+  independent evidence (test snooping in the sense of Arp et al., 2022). They are non-binding (A4.6).
+- On seed 0 the new attack moved G4(b) from 17.40 % to 9.38 %, just below the 10 % limit, and G4 decides the primary
+  robustness metric (A2.6). This seed-0 value is not used to decide G4 (A4.6).
 
-**A2:** L∞ PGD in standardised signed-log space on the Zaro-defined 42-feature modifiable subset, 50 steps,
-step α = 2.5ε/50, uniform random start in the ε-box, 5 restarts. At every step the iterate is moved by α·sign(∇z)
-on the modifiable subset and clipped to the ε-box intersected with the continuous range [min(lo, x0), max(hi, x0)]
-(in z). After every step the iterate is fully projected by the Amendment-1 projection and scored; the lowest-logit
-feasible point over all steps and restarts is returned, and the Amendment-1 assertions are checked on it.
-**A2×2** is the same with 100 steps and 10 restarts. Code: `attack_a2` in `pilot/pilot_lib.py`; the old A2 is kept as
-`attack_a2_v1` for the record.
+### A4.4 — New definition of A2, and the conflict with v1.0 §7.2
 
-### A4.5 — What changes, and what does not
+**A2 (corrected):** L∞ PGD in standardised signed-log space on the Zaro-defined 42-feature modifiable subset.
+- 50 steps, step α = 2.5ε/50, uniform random start in the ε-box, 5 restarts.
+- At every step the iterate moves by α·sign(∇z) on the modifiable subset. It is then clipped to the ε-box intersected
+  with the continuous range [min(lo, x0), max(hi, x0)], in z.
+- After every step the iterate is fully projected by the Amendment-1 projection and scored.
+- The lowest-logit feasible point over all steps and restarts is returned, and the Amendment-1 assertions are
+  checked on it.
 
-- Every quantity that uses A2 (R₁₂ on E and S, R₁₂₃ on S, G2, G3, G4) uses the new A2.
-- **No criterion, threshold, budget, model, variant, data rule or other attack changes.** G2(i) still compares A2 with
-  A1c with the same 0.5 pp limit; G4(b) keeps its 10 % limit.
-- **Re-check before the main run.** The pilot's G2, G3, G4 and G6 are recomputed on seed 0 with the new A2, using the
-  pilot's own checkpoints, thresholds, clean results and held-out results (G0, G1 and G5 do not involve A2; their pilot
-  values stand). The re-check is run once; its gate statuses are final for the pilot, and the main run starts only if
-  G0–G2 are PASS.
-- **Caution for readers:** in the diagnostic, A2r-best brought G4(b) to 9.38 %, just below the 10 % limit. The re-check's
-  value, not the diagnostic's, decides G4; if G4 is not PASS, the pre-specified fallback (R₁₂₃ on S as the primary
-  robustness metric) applies.
-- The pilot result under the old A2 (`pilot/results/pilot-v1.1_seed0/`) and the diagnostic stay on record unchanged.
+**A2×2** is the same with 100 steps and 10 restarts. Code: `attack_a2` in `pilot/pilot_lib.py`. The original A2 is
+`attack_a2_v1`.
+
+**Resolution of the conflict with v1.0 §7.2.** v1.0 §7.2 applies the projection after every PGD step "so that the
+attack optimises the point it actually returns" [Our choice]. For the corrected A2 only, this amendment replaces that
+rule and its reason:
+- the iterate itself is not rounded or re-ordered;
+- every iterate is still mapped by the full projection, and only projected, feasible points are scored and returned.
+
+So the returned point is still always feasible and inside the ε-ball (the A1.2 guarantees are unchanged), but the
+optimisation runs over the relaxed set. §7.2 still applies unchanged to noise examples, to AT training examples, to
+A1c (at the end) and to A3. Returning the best point found follows Auto-PGD (Croce & Hein, 2020).
+**Limitation, to be stated in the thesis:** the reason per-step full projection made the original A2 weaker is unknown.
+
+### A4.5 — Both A2 definitions are run and reported (v1.0 §14)
+
+v1.0 §14 requires that, when a flaw is corrected, both the original and the corrected analyses are reported.
+Therefore, in the validation run and in the main study, **both `attack_a2` and `attack_a2_v1` are run on every model
+that is attacked**, and two worst-case sets are defined. This explicitly replaces, for these two sets, v1.0 §7.3's
+wording "every attack that was run on it":
+
+| Analysis | Worst case on E | Worst case on S | Role |
+|---|---|---|---|
+| **Corrected (primary)** | {A1c, corrected A2} = R₁₂ | {A1c, corrected A2, A3} = R₁₂₃ˢ | All gates, all robustness results and the primary robustness metric (A2.6) |
+| **Original (§14)** | {A1c, original A2} | {A1c, original A2, A3} | Reported in full next to the corrected analysis, labelled "original analysis (pre-Amendment-4 attack)"; no gate uses it |
+
+The code writes both, as tables `R2_E_pp` / `R3_S_pp` and `ORIGINAL_ANALYSIS_R2_E_pp` / `ORIGINAL_ANALYSIS_R3_S_pp`.
+
+### A4.6 — Binding validation on seed 10; seed-0 re-checks are non-binding
+
+- **Validation seed 10.** It is used by neither the pilot (seed 0) nor the main study (seeds 0–9, A3.3), and it never
+  enters any main-study analysis.
+- **What runs on seed 10.** The frozen pipeline trains clean, noise-ε_p and AT-ε_p from scratch, with ε_p = 0.5
+  (fixed by the seed-0 G5: AT-0.5 known-family drop 0.08 pp, not more than 15). The thresholds are frozen on benign
+  validation before any test score. Every attack (A1-faithful, A1c, original A2, corrected A2, A3 on S; A2×2 on the
+  clean model) runs once.
+- **Binding gates.** **G2, G3, G4 and G6 computed on seed 10 are binding** (formulas of A2.3, A2.6 and A3.4,
+  unchanged). G0's assertions run as always. G1 and G5 are not re-evaluated; their seed-0 values (PASS) stand.
+- **G4 and the robustness metric.** The primary robustness metric for the main study is decided by **seed 10's G4**,
+  under the A2.6 rule (R₁₂ on E if G4 is PASS; otherwise R₁₂₃ˢ on S). Seed 0's 9.38 % is not used for this.
+- **The main study may start** only if G0 and the seed-10 G2 are PASS, together with the seed-0 G1 (PASS).
+- **Seed-0 re-checks under the corrected A2** are **non-binding implementation checks only**. They show that the
+  code runs and reproduces the diagnostic, and they decide nothing. Their notebook and output folder are labelled
+  NON-BINDING.
+- Code: `Pilot(seed=10, variants=[...])` and `Pilot.validation_gates()` in `pilot/pilot_run.py`;
+  `evaluate_gates(..., mode="validation")` in `pilot/pilot_lib.py`; notebook `pilot/validation_seed10_kaggle.ipynb`.
+  The run happens once; the code refuses a second run into the same folder.
+
+### A4.7 — If the seed-10 validation fails
+
+- **If the seed-10 G2 is not PASS:** A2 is **not** changed again by inspection, and the main study does not start.
+  The next step is a new amendment that introduces an adaptive attack in the style of Auto-PGD / CAPGD (Croce & Hein,
+  2020; Simonetto et al., 2024), adapted to L∞ and to this study's constraints. It would be checked on a further
+  fresh seed that is not used elsewhere.
+- **If the seed-10 G3 or G4 is not PASS:** the actions already fixed apply (v1.0 §10.3; A2.6; A3.4). For G3: one
+  alternative, AT-1.0. For G4: R₁₂₃ˢ on S as the primary robustness metric, reported as a limitation.
+- No threshold is changed in any case.
+
+### A4.8 — G6 recalculated with measured costs of both attack definitions
+
+Measured on Kaggle T4:
+- Pilot trainings: clean 21.9 s, noise 39.8 s, AT 195.1 s.
+- Pilot evaluation of one model: 112.1 s (A1-faithful, A1c, original A2, A3 on S).
+- Corrected A2, six ε, one model: 152 s (diagnostic log timestamps).
+
+So the evaluation of one model with both A2 definitions takes 264.1 s. These numbers were entered into the frozen
+G6 extrapolation (`extrapolate_compute`, unchanged); the result is in `pilot/results/g6_recalculation_A4.json`.
+
+| Scenario | Estimated full plan | G6 | Cuts needed (A3.4 order) | After cuts |
+|---|---|---|---|---|
+| Original A2 only (pilot) | 13.98 h | PASS | none | 13.98 h |
+| Both A2 definitions, G3 PASS | 17.15 h | GATE-FAIL | drop AT-1.0 (not run anyway when G3 passes); drop the 30-feature sensitivity run; drop the temporal check; MLP to 3 seeds | 13.47 h |
+| Both A2 definitions, G3 GATE-FAIL | 20.17 h | GATE-FAIL | the same four cuts | 13.47 h |
+
+- **Consequence:** reporting both analyses (A4.5) is expected to cost the 30-feature sensitivity run, the temporal
+  check and two MLP seeds. No primary analysis, contrast or gate is cut.
+- The binding G6 is the one computed from the seed-10 measured times (A4.6). These figures are an estimate made before
+  that run.
+- The validation run itself is estimated at about 0.3 T4-hours, outside the main-study budget.
+- Assumptions (unchanged from the pilot): MLP cost ≤ 1D-CNN; RF on CPU, not counted. The corrected A2's time was
+  measured in the diagnostic code path, which does slightly more bookkeeping than `attack_a2`.
+
+### A4.9 — What does not change
+
+- **Unchanged:**
+  - the research questions and hypotheses (v1.0 §1);
+  - the primary metric U and the contrasts C1–C3 (§8.2, §9 as amended by A3.3);
+  - every gate criterion and threshold (including G2(i)'s 0.5 pp, G2(iii)'s 10 % and G4(b)'s 10 %);
+  - the budgets, models, variants, seeds 0–9, data rules, A1c and A3.
+- **Confirmatory status.** No noise or AT model has been scored on a held-out family (v1.0 §10.1). So U and C1–C3
+  have not been observed, and this amendment cannot have been influenced by them; RQ1 remains confirmatory. RQ2 and
+  RQ3 (robustness) use an attack amended after the pilot. The thesis must say so wherever they are reported.
+- The pilot results (`pilot/results/pilot-v1.1_seed0/`) and the diagnostic (`pilot/results/diagnostic_g2/`) stay on
+  record unchanged.
+
+### A4.10 — Labels and approval
+
+- Until approval, code and README describe Amendment 4 as PROPOSED, NOT APPROVED (`pilot_lib.PLAN_VERSION`, `README.md`).
+- The tag `pilot-v1.3`, used by the seed-10 and seed-0 notebooks, is created only if this amendment is approved.
+- No validation-seed or main-study run may start before approval.

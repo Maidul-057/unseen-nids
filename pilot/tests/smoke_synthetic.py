@@ -149,4 +149,23 @@ for v in P.VARIANTS:
     assert P.threshold(P.logits(pa.models[v], pa.sp.to_z(pa.Xval), pa.Z.DEV)) == thr[v], v
 pa.clean_eval(); pa.loao_clean(); pa.attacks(); GA, _ = pa.gates(); pa.figures()
 print("re-check gates:", {g: GA[g]["status"] for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")})
+assert os.path.exists(os.path.join(oa, "tables", "ORIGINAL_ANALYSIS_R2_E_pp.csv")), "original-analysis table missing"
+assert "A2v1" in pa.att["clean"][0]["seconds_by_A2_definition"]
+# Amendment-4 validation flow (seed 10, three variants, binding gates, run once)
+ov = os.path.join(tmp, "val10")
+pv = R.Pilot(repo, zp, ov, data_dir=os.path.join(tmp, "data"), seed=10, variants=["clean", "noise-0.5", "AT-0.5"])
+torch.cuda.is_available = lambda: True
+pv.setup(); torch.cuda.is_available = real
+assert json.load(open(os.path.join(ov, "config.json")))["seed"] == 10
+pv.data(); pv.projector_test(); pv.train_all_known(); pv.thresholds(); pv.clean_eval(); pv.attacks()
+GV = pv.validation_gates(eps_p=0.5)
+assert GV["G1"]["status"] == "NOT EVALUATED" and GV["G5"]["status"] == "NOT EVALUATED"
+assert GV["blocking_gates_checked"] == ["G0", "G2"]
+s0 = set(json.load(open(os.path.join(out, "split_indices.json")))["bte"]); s10 = set(json.load(open(os.path.join(ov, "split_indices.json")))["bte"])
+assert s0 != s10, "seed 10 must give a different split"
+try:
+    pv.validation_gates(eps_p=0.5); raise SystemExit("second validation run not refused")
+except P.PilotError as e:
+    print("run-once guard fires:", str(e)[:60])
+print("validation gates (synthetic):", {g: GV[g]["status"] for g in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")})
 print("SMOKE TEST PASSED (synthetic data; numbers are meaningless)")
