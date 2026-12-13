@@ -1,0 +1,170 @@
+{
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "seed": 10,
+ "binding": true,
+ "gates": {
+  "G0": {
+   "status": "PASS",
+   "note": "all checksums, counts, hashes, disjointness, leakage and projection assertions held (any failure would have stopped the run as ERROR)",
+   "projection_fallbacks": 0
+  },
+  "G1": {
+   "status": "NOT EVALUATED",
+   "note": "seed-0 pilot value stands (PASS)"
+  },
+  "G5": {
+   "status": "NOT EVALUATED",
+   "note": "seed-0 pilot value stands (PASS; primary eps 0.5)"
+  },
+  "G2": {
+   "status": "PASS",
+   "i_A2_le_A1c_plus_0_5": {
+    "0.05": true,
+    "0.1": true,
+    "0.2": true,
+    "0.5": true
+   },
+   "A2": {
+    "0.05": 99.74359038211679,
+    "0.1": 99.50062389645868,
+    "0.2": 97.86008432721458,
+    "0.5": 37.13357297531399,
+    "1.0": 1.342572542226072,
+    "2.0": 0.465569510610654
+   },
+   "A1c": {
+    "0.05": 99.75441758003798,
+    "0.1": 99.50062389645868,
+    "0.2": 97.9433931188993,
+    "0.5": 40.34406669553919,
+    "1.0": 1.4500173235166738,
+    "2.0": 0.5521870939800779
+   },
+   "ii_abs_diff_A2x2_vs_A2_at_0_5": 1.554,
+   "iii_A2_at_2_0": 0.466
+  },
+  "G3": {
+   "status": "PASS",
+   "H": 66.35,
+   "g_star": 20.0,
+   "gain_vs_clean": 66.05,
+   "gain_vs_noise": 42.55,
+   "primary_eps": 0.5,
+   "AT_bug_check_passed": true
+  },
+  "G4": {
+   "status": "PASS",
+   "part_a": {
+    "0.2": {
+     "status": "PASS",
+     "room": 99.8,
+     "gap": 0.0
+    },
+    "0.5": {
+     "status": "PASS",
+     "room": 99.75,
+     "gap": 0.05
+    }
+   },
+   "part_b_A2_eps2_pp": 9.015,
+   "part_b_ok": true,
+   "primary_robustness_metric": "R2 on E"
+  },
+  "G6": {
+   "status": "GATE-FAIL",
+   "estimated_T4_hours_full_plan": 17.1,
+   "budget": 15.0,
+   "by_block_hours": {
+    "CNN primary (10 seeds x 5 folds x clean/noise/AT at eps_p)": 5.76,
+    "CNN secondary variants (5 seeds x 7 folds x noise/AT at other eps)": 3.0,
+    "CNN Botnet/WebAttack folds, primary variants (5 seeds)": 0.73,
+    "MLP (5 seeds x 7 folds x 5 variants)": 6.61,
+    "Temporal check (1 seed, clean + AT-eps_p, 5 folds)": 0.31,
+    "30-feature sensitivity (A2 only, clean + AT, 10 seeds)": 0.7
+   },
+   "cuts_needed_in_order": [
+    "drop AT-1.0",
+    "drop 30-feature sensitivity",
+    "drop temporal check",
+    "MLP to 3 seeds"
+   ],
+   "hours_after_cuts": 13.45,
+   "fits_after_cuts": true,
+   "measured_seconds": {
+    "t_clean": 26.302926301956177,
+    "t_noise": 39.89948868751526,
+    "t_at": 196.1048128604889,
+    "t_eval": 253.5714507897695
+   },
+   "primary_eps": 0.5,
+   "assumptions": "MLP training/eval time <= 1D-CNN; RF on CPU, not counted; attack-eval time from the pilot"
+  },
+  "blocking_pass": true,
+  "blocking_gates_checked": [
+   "G0",
+   "G2"
+  ]
+ },
+ "metrics": {
+  "projection_fallbacks": 0,
+  "DR_A1c": {
+   "0.05": 99.75441758003798,
+   "0.1": 99.50062389645868,
+   "0.2": 97.9433931188993,
+   "0.5": 40.34406669553919,
+   "1.0": 1.4500173235166738,
+   "2.0": 0.5521870939800779
+  },
+  "DR_A2": {
+   "0.05": 99.74359038211679,
+   "0.1": 99.50062389645868,
+   "0.2": 97.86008432721458,
+   "0.5": 37.13357297531399,
+   "1.0": 1.342572542226072,
+   "2.0": 0.465569510610654
+  },
+  "DR_A2x2_0.5": 35.579088349935034,
+  "R2_S": {
+   "clean": {
+    "0.2": 98.05,
+    "0.5": 35.699999999999996
+   },
+   "noise-0.5": {
+    "0.2": 99.35000000000001,
+    "0.5": 59.60000000000001
+   },
+   "AT-0.5": {
+    "0.2": 99.8,
+    "0.5": 99.75
+   }
+  },
+  "R3_S": {
+   "clean": {
+    "0.2": 98.0,
+    "0.5": 33.650000000000006
+   },
+   "noise-0.5": {
+    "0.2": 99.35000000000001,
+    "0.5": 57.15
+   },
+   "AT-0.5": {
+    "0.2": 99.8,
+    "0.5": 99.70000000000002
+   }
+  },
+  "DR_A2_E_eps2": {
+   "clean": 0.465569510610654,
+   "noise-0.5": 0.5088783022953659,
+   "AT-0.5": 9.015476396708532
+  },
+  "at_bug_check": {
+   "AT-0.5": true
+  },
+  "times": {
+   "t_clean": 26.302926301956177,
+   "t_noise": 39.89948868751526,
+   "t_at": 196.1048128604889,
+   "t_eval": 253.5714507897695
+  }
+ }
+}

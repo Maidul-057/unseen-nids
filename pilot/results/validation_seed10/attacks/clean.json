@@ -1,0 +1,82 @@
+{
+ "realised_norm_A1f": {
+  "0.05": {
+   "median": 0.0608626059212658,
+   "p99": 0.10058437328419267,
+   "outside_ball_pct": 99.36484086873378,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.1": {
+   "median": 0.1390676318491001,
+   "p99": 0.20509932419651067,
+   "outside_ball_pct": 99.83608796612484,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.2": {
+   "median": 0.23693393742073043,
+   "p99": 0.3905579590326349,
+   "outside_ball_pct": 99.92487365114056,
+   "nonmod_changed_pct": 0.0
+  },
+  "0.5": {
+   "median": 0.5954927791416621,
+   "p99": 0.9717851360958105,
+   "outside_ball_pct": 99.95219232345308,
+   "nonmod_changed_pct": 0.0
+  },
+  "1.0": {
+   "median": 1.0088508191860974,
+   "p99": 1.8161275212557237,
+   "outside_ball_pct": 98.40868733779539,
+   "nonmod_changed_pct": 0.0
+  },
+  "2.0": {
+   "median": 2.0038339348981973,
+   "p99": 2.105128127431403,
+   "outside_ball_pct": 87.73391613167601,
+   "nonmod_changed_pct": 0.0
+  }
+ },
+ "violations_A2": {
+  "0.2": {
+   "Flow Bytes/s": 0.9591585848927742,
+   "Flow Packets/s": 0.9955607157492146,
+   "Fwd Packets/s": 0.9933752219642126,
+   "Bwd Packets/s": 0.9920775850293676,
+   "Fwd Packet Length Mean": 0.8603332878022129,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.8876519601147385,
+   "Average Packet Size": 0.9906484219211992
+  },
+  "0.5": {
+   "Flow Bytes/s": 0.9888676410326458,
+   "Flow Packets/s": 0.998702363065155,
+   "Fwd Packets/s": 0.9941947821335884,
+   "Bwd Packets/s": 0.9926239584756181,
+   "Fwd Packet Length Mean": 0.9980876929381232,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9907799480945226,
+   "Average Packet Size": 0.9804717046001513
+  }
+ },
+ "dz_shares_A2": {
+  "0.2": {
+   "victim-dependent": 0.44699074709983755,
+   "costly": 0.34051109411878744,
+   "direct": 0.034974984494314285,
+   "unresolved": 0.17752317428706052
+  },
+  "0.5": {
+   "victim-dependent": 0.437294113263996,
+   "costly": 0.3741501932347053,
+   "direct": 0.03387059019692925,
+   "unresolved": 0.1546851033043694
+  }
+ },
+ "eval_seconds": 253.15313243865967,
+ "seconds_by_A2_definition": {
+  "A2v1": 99.6054892539978,
+  "A2": 142.56624627113342
+ },
+ "projection_fallbacks_total": 0
+}

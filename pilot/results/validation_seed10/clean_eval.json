@@ -1,0 +1,66 @@
+{
+ "clean": {
+  "in_dist_ALL": 0.9992487365114056,
+  "known_rates": {
+   "DoS": 0.9998,
+   "DDoS": 1.0,
+   "PortScan": 0.9956691208315288,
+   "BruteForce": 1.0,
+   "Botnet": 1.0,
+   "WebAttack": 1.0
+  },
+  "known_pp": 99.88672802078821,
+  "test_fpr": 0.009975,
+  "test_fpr_true_benign": 0.009478792145425288,
+  "test_fpr_attempted": 0.09691629955947137,
+  "n_attempted_in_test": 227,
+  "auroc": 0.9998381146701272,
+  "portscan_by_source": {
+   "Infiltration - Portscan": 0.9972796517954298,
+   "Portscan": 0.9893842887473461
+  },
+  "diagnostic_zaro_sigmoid_in_dist_ALL": 0.9992487365114056
+ },
+ "noise-0.5": {
+  "in_dist_ALL": 0.9989755497882803,
+  "known_rates": {
+   "DoS": 1.0,
+   "DDoS": 1.0,
+   "PortScan": 0.9943698570809875,
+   "BruteForce": 0.9995192307692308,
+   "Botnet": 0.995475113122172,
+   "WebAttack": 1.0
+  },
+  "known_pp": 99.84722719625545,
+  "test_fpr": 0.01025,
+  "test_fpr_true_benign": 0.009327936037010032,
+  "test_fpr_attempted": 0.17180616740088106,
+  "n_attempted_in_test": 227,
+  "auroc": 0.9998893576697172,
+  "portscan_by_source": {
+   "Infiltration - Portscan": 0.9951033732317737,
+   "Portscan": 0.9915074309978769
+  }
+ },
+ "AT-0.5": {
+  "in_dist_ALL": 0.9988389564267177,
+  "known_rates": {
+   "DoS": 1.0,
+   "DDoS": 1.0,
+   "PortScan": 0.9930705933304461,
+   "BruteForce": 0.9995192307692308,
+   "Botnet": 1.0,
+   "WebAttack": 1.0
+  },
+  "known_pp": 99.81474560249191,
+  "test_fpr": 0.010725,
+  "test_fpr_true_benign": 0.009906217785935182,
+  "test_fpr_attempted": 0.15418502202643172,
+  "n_attempted_in_test": 227,
+  "auroc": 0.9998711446523699,
+  "portscan_by_source": {
+   "Infiltration - Portscan": 0.9934711643090316,
+   "Portscan": 0.9915074309978769
+  }
+ }
+}

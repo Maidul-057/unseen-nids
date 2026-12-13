@@ -1,0 +1,17 @@
+{
+ "eps_p": 0.5,
+ "n_mlp_seeds": 3,
+ "include_eps1": false,
+ "include_temporal": false,
+ "include_feat30": false,
+ "g6_cuts": [
+  "drop AT-1.0",
+  "drop 30-feature sensitivity",
+  "drop temporal check",
+  "MLP to 3 seeds"
+ ],
+ "seed10_G3": "PASS",
+ "seed10_G4": "PASS",
+ "source": "pilot/results/validation_seed10/validation_gates.json (binding seed-10 run, A4.6)",
+ "frozen_on": "2026-12-13"
+}
