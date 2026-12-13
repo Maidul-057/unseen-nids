@@ -487,8 +487,9 @@ This is a record of approval, not an amendment. It changes nothing in the plan.
 
 ## Amendment 4 — after the pilot: G2 GATE-FAIL and the definition of A2 (2026-12-11; revised 2026-12-11)
 
-**Status: PROPOSED — NOT APPROVED.** It requires review and approval by the authors, including the academic
-supervisor, before any part of it is used. Until then the plan in force is v1.0 + Amendments 1–3 (tag
+**Status: PROPOSED — NOT APPROVED.** It requires approval by the author (Maidul Islam) before any part of it is used.
+No academic supervisor is involved in this project, and the intended co-author has not reviewed it (`AUTHORSHIP.md`).
+Until then the plan in force is v1.0 + Amendments 1–3 (tag
 `plan-v1.0-approved`). This revision implements the eight mandatory corrections of an independent audit of the
 first draft (draft: commit `5d1e7a7`, tag `plan-v1.0-amend-4`).
 
