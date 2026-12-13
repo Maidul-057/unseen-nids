@@ -18,8 +18,7 @@ import hashlib, importlib.util, json, os, sys, time, zipfile
 import numpy as np
 import pandas as pd
 
-PLAN_VERSION = ("v1.0 + Amendments 1-3 (approved, tag plan-v1.0-approved); Amendment 4 PROPOSED, NOT APPROVED "
-                "(redefines A2 after the pilot G2 GATE-FAIL)")
+PLAN_VERSION = "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)"
 
 # ---------------------------------------------------------------- frozen constants
 SHA = {  # v1.0 s3.1, s11

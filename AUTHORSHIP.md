@@ -45,4 +45,4 @@ approval record. This use will be disclosed in the manuscript according to the t
 | Document | Approved by | Date |
 |---|---|---|
 | v1.0 + Amendments 1–3 | Maidul Islam (recorded as "the authors" in AMENDMENTS.md; at that time he was the only person involved) | 2026-12-07 |
-| Amendment 4 | Not yet approved | — |
+| Amendment 4 (as revised in `c94f76c`, `7857a10`) | Maidul Islam | 2026-12-13 |

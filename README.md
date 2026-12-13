@@ -19,7 +19,7 @@ Undergraduate thesis project, Department of CSE, SUST.
 
 The frozen version is identified by the Git tag `plan-v1.0-frozen`. Amendments 1–3 were approved on 2026-12-07; the approved plan in force is tagged `plan-v1.0-approved` (see the approval record in `AMENDMENTS.md`).
 
-**Status (2026-12-11):** the pilot (seed 0) ended with **G2 GATE-FAIL**, a blocking gate, so the main study has not started. **Amendment 4 is PROPOSED — NOT APPROVED.** It redefines the strong attack A2 and requires a binding check on an independent validation seed (seed 10). It awaits approval by the author. Until then the plan in force remains v1.0 + Amendments 1–3, and no validation-seed or main-study run may start.
+**Status (2026-12-13):** the pilot (seed 0) ended with **G2 GATE-FAIL**, a blocking gate (recorded permanently). **Amendment 4**, which redefines the strong attack A2 and requires a binding check on an independent validation seed (seed 10), was **approved by the author on 2026-12-13**; the plan in force is v1.0 + Amendments 1–4 (tag `plan-v1.0-amend-4-approved`). The seed-10 validation decides whether the main study may start; neither has been run yet.
 
 ## Data
 

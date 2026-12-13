@@ -1,8 +1,7 @@
 # Pilot (seed 0, 1D-CNN)
 
 Implements section 10 of `ANALYSIS_PLAN.md` (v1.0) as changed by `AMENDMENTS.md` (Amendments 1-3, approved).
-**Amendment 4 (redefines A2 after the pilot G2 GATE-FAIL) is PROPOSED, NOT APPROVED**; the code for it is present
-but must not be run for any gate or study result before approval.
+**Amendment 4** (redefines A2 after the pilot G2 GATE-FAIL) was approved by the author on 2026-12-13.
 It is the pilot only; the full experiment is not run from here.
 
 | File | What it is |

@@ -659,3 +659,20 @@ G6 extrapolation (`extrapolate_compute`, unchanged); the result is in `pilot/res
 - Until approval, code and README describe Amendment 4 as PROPOSED, NOT APPROVED (`pilot_lib.PLAN_VERSION`, `README.md`).
 - The tag `pilot-v1.3`, used by the seed-10 and seed-0 notebooks, is created only if this amendment is approved.
 - No validation-seed or main-study run may start before approval.
+
+---
+
+## Approval record (2026-12-13)
+
+This is a record of approval, not an amendment. It changes nothing in the plan.
+
+- On 2026-12-13 the author, **Maidul Islam**, approved **Amendment 4** as revised in commits `c94f76c` and `7857a10`
+  (his words in the project conversation: "all the process are approved"). The status line "PROPOSED — NOT APPROVED"
+  in Amendment 4 is historical: it describes the state before this record.
+- The plan in force is now **v1.0 + Amendments 1–4**, tagged `plan-v1.0-amend-4-approved`. The tag
+  `plan-v1.0-amend-4` (commit `5d1e7a7`) marks the first, superseded draft of Amendment 4.
+- The code for the binding seed-10 validation (A4.6) is tagged `pilot-v1.3` at this same commit.
+- No academic supervisor is involved. The intended co-author has not reviewed Amendment 4 (`AUTHORSHIP.md`). The
+  amendment was prepared and audited with AI assistance (Claude, Anthropic).
+- **At the time of approval, no noise or AT model had been scored on a held-out family, and neither the validation
+  seed nor the main study had been run.**
