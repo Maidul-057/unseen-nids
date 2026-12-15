@@ -1,0 +1,82 @@
+{
+ "block": "secondary-mlp",
+ "model": "mlp",
+ "seed": 1,
+ "variant": "clean",
+ "fold": "PortScan",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 115440,
+ "train_log": {
+  "variant": "clean",
+  "eps": 0.0,
+  "epochs": [
+   {
+    "epoch": 0,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 1,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 2,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 3,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 4,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 5,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 6,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 7,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 8,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 9,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   }
+  ],
+  "n_perturbed": 0,
+  "checks": 0,
+  "seconds": 3.586519241333008
+ },
+ "train_seconds": 3.757915496826172,
+ "threshold": -7.925775694847112,
+ "threshold_sha256": "8186358661af27cb85071fd4029ae70f5bb5076879523ff164d772babb4c6c26",
+ "test_fpr": 0.01115,
+ "test_fpr_true_benign": 0.011122294916960242,
+ "test_fpr_attempted": 0.015384615384615385,
+ "n_attempted_in_test": 260,
+ "heldout_detection": 0.03334776959722824,
+ "n_heldout": 2309,
+ "portscan_by_source": {
+  "Infiltration - Portscan": 0.02213613724405091,
+  "Portscan": 0.07370517928286853
+ },
+ "seconds": 3.836069345474243
+}

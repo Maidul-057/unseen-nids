@@ -1,0 +1,19 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 1,
+ "variant": "clean",
+ "fold": "DDoS",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 105826,
+ "train_seconds": 11.581939220428467,
+ "threshold": 0.04363713676775662,
+ "threshold_sha256": "e58179e93f3875f7cce4edbabb2bad72d6972eb5543e4de56553d62cd0657995",
+ "test_fpr": 0.01,
+ "test_fpr_true_benign": 0.009134373427277303,
+ "test_fpr_attempted": 0.1423076923076923,
+ "n_attempted_in_test": 260,
+ "heldout_detection": 1.0,
+ "n_heldout": 5000,
+ "seconds": 11.78293776512146
+}

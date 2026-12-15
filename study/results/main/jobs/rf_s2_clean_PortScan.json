@@ -1,0 +1,23 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 2,
+ "variant": "clean",
+ "fold": "PortScan",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 115440,
+ "train_seconds": 11.015060424804688,
+ "threshold": 0.02386001386001386,
+ "threshold_sha256": "4476662c6b458857bef3e6dddb85bb2b499e502e6a3c0bf1abd22f2b465fa4b5",
+ "test_fpr": 0.009275,
+ "test_fpr_true_benign": 0.00926019124308002,
+ "test_fpr_attempted": 0.011538461538461539,
+ "n_attempted_in_test": 260,
+ "heldout_detection": 0.8077089649198788,
+ "n_heldout": 2309,
+ "portscan_by_source": {
+  "Infiltration - Portscan": 0.8805479452054794,
+  "Portscan": 0.5330578512396694
+ },
+ "seconds": 11.196613788604736
+}

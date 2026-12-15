@@ -1,0 +1,83 @@
+{
+ "block": "primary",
+ "model": "cnn",
+ "seed": 6,
+ "variant": "AT-0.5",
+ "fold": "PortScan",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 115440,
+ "at_bug_check_passed": true,
+ "train_log": {
+  "variant": "AT-0.5",
+  "eps": 0.5,
+  "epochs": [
+   {
+    "epoch": 0,
+    "adv_loss": 0.17414702860580808,
+    "clean_loss_same_rows": 0.07650845213453245
+   },
+   {
+    "epoch": 1,
+    "adv_loss": 0.04140219384257319,
+    "clean_loss_same_rows": 0.008714748267483571
+   },
+   {
+    "epoch": 2,
+    "adv_loss": 0.024751953001544126,
+    "clean_loss_same_rows": 0.004537694792075709
+   },
+   {
+    "epoch": 3,
+    "adv_loss": 0.018090480105617635,
+    "clean_loss_same_rows": 0.003166330857649592
+   },
+   {
+    "epoch": 4,
+    "adv_loss": 0.01371696112632125,
+    "clean_loss_same_rows": 0.0021631842855721057
+   },
+   {
+    "epoch": 5,
+    "adv_loss": 0.012727225851924344,
+    "clean_loss_same_rows": 0.0015760358845732581
+   },
+   {
+    "epoch": 6,
+    "adv_loss": 0.012357088878217789,
+    "clean_loss_same_rows": 0.0014115530575831128
+   },
+   {
+    "epoch": 7,
+    "adv_loss": 0.007430732195161023,
+    "clean_loss_same_rows": 0.001106626981093549
+   },
+   {
+    "epoch": 8,
+    "adv_loss": 0.007029528089864535,
+    "clean_loss_same_rows": 0.0011485918688006363
+   },
+   {
+    "epoch": 9,
+    "adv_loss": 0.00644880721050771,
+    "clean_loss_same_rows": 0.0007396457342414642
+   }
+  ],
+  "n_perturbed": 177435,
+  "checks": 2260,
+  "seconds": 183.1102328300476
+ },
+ "train_seconds": 183.23896050453186,
+ "threshold": -6.56080030918122,
+ "threshold_sha256": "bdd7a0d7a6ef61b34f407a326ab1291ed5fd5f6bd0303377f74a0b243275b499",
+ "test_fpr": 0.009725,
+ "test_fpr_true_benign": 0.009517335146159076,
+ "test_fpr_attempted": 0.038869257950530034,
+ "n_attempted_in_test": 283,
+ "heldout_detection": 0.06756171502815071,
+ "n_heldout": 2309,
+ "portscan_by_source": {
+  "Infiltration - Portscan": 0.04975396391470749,
+  "Portscan": 0.13541666666666666
+ },
+ "seconds": 183.43442225456238
+}

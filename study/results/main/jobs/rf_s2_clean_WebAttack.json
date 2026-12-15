@@ -1,0 +1,19 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 2,
+ "variant": "clean",
+ "fold": "WebAttack",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 120754,
+ "train_seconds": 13.555018424987793,
+ "threshold": 0.0429254696147913,
+ "threshold_sha256": "95d564671cd1f93f8d39847bc9a58c8448f8b5810331af21e4f9080b60bc6a20",
+ "test_fpr": 0.007825,
+ "test_fpr_true_benign": 0.007372924006039255,
+ "test_fpr_attempted": 0.07692307692307693,
+ "n_attempted_in_test": 260,
+ "heldout_detection": 0.46875,
+ "n_heldout": 32,
+ "seconds": 13.7568039894104
+}

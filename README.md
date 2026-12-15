@@ -19,7 +19,7 @@ Undergraduate thesis project, Department of CSE, SUST.
 
 The frozen version is identified by the Git tag `plan-v1.0-frozen`. Amendments 1–3 were approved on 2026-12-07; the approved plan in force is tagged `plan-v1.0-approved` (see the approval record in `AMENDMENTS.md`).
 
-**Status (2026-12-13):** the pilot (seed 0) ended with **G2 GATE-FAIL** (recorded permanently). **Amendment 4** was approved by the author on 2026-12-13. The binding validation on seed 10 passed its blocking gates (G0, G2; also G3 and G4 PASS; G6 applied the pre-specified cuts) — see `pilot/results/validation_seed10/`. The main-study code and its frozen scope are tagged `main-v1.0`; the main study has not been run yet.
+**Status (2026-12-15):** the pilot ended with **G2 GATE-FAIL** (recorded permanently); **Amendment 4** was approved on 2026-12-13; the binding seed-10 validation passed its blocking gates; the **main study is complete** (390 jobs, code `main-v1.0`). Pre-registered decision: *AT changes held-out detection beyond augmentation* (1D-CNN, ε = 0.5), with the gain confined to DoS and absent in the MLP — see `study/results/main/SUMMARY.md`.
 
 ## Data
 

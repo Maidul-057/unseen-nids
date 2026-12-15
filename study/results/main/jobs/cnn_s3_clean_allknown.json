@@ -1,0 +1,117 @@
+{
+ "block": "primary",
+ "model": "cnn",
+ "seed": 3,
+ "variant": "clean",
+ "fold": "allknown",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 120826,
+ "train_log": {
+  "variant": "clean",
+  "eps": 0.0,
+  "epochs": [
+   {
+    "epoch": 0,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 1,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 2,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 3,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 4,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 5,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 6,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 7,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 8,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   },
+   {
+    "epoch": 9,
+    "adv_loss": null,
+    "clean_loss_same_rows": null
+   }
+  ],
+  "n_perturbed": 0,
+  "checks": 0,
+  "seconds": 22.25179648399353
+ },
+ "train_seconds": 22.386876821517944,
+ "threshold": -3.127497813701647,
+ "threshold_sha256": "7524f798baccaec4318a6b632c62df0156ea39c661b302a4f407d82602b6e7a6",
+ "test_fpr": 0.0112,
+ "test_fpr_true_benign": 0.010590395693406788,
+ "test_fpr_attempted": 0.10931174089068826,
+ "n_attempted_in_test": 247,
+ "known_rates": {
+  "DoS": 1.0,
+  "DDoS": 1.0,
+  "PortScan": 0.9987007362494587,
+  "BruteForce": 0.9995192307692308,
+  "Botnet": 1.0,
+  "WebAttack": 1.0
+ },
+ "K_pp": 99.95549917546724,
+ "auroc": 0.9998650235623548,
+ "S_indices_sha256": "b3e9195074b07fcf0562a25b63d23fcf9c4c6c261d5f304379041a13920a5a4c",
+ "identity_violations_A2": {
+  "0.2": {
+   "Flow Bytes/s": 0.9875700040978008,
+   "Flow Packets/s": 0.9927605518371807,
+   "Fwd Packets/s": 0.9946728588990575,
+   "Bwd Packets/s": 0.9923507717524929,
+   "Fwd Packet Length Mean": 0.8594454309520557,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.903223603332878,
+   "Average Packet Size": 0.8979605850442903
+  },
+  "0.5": {
+   "Flow Bytes/s": 0.9983608796612484,
+   "Flow Packets/s": 0.9980876929381232,
+   "Fwd Packets/s": 0.9991121431498429,
+   "Bwd Packets/s": 0.9931020352410873,
+   "Fwd Packet Length Mean": 0.9589536948504302,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9508263898374539,
+   "Average Packet Size": 0.9349035226258325
+  }
+ },
+ "attack_seconds": {
+  "A1f": 3.5844597816467285,
+  "A1c": 3.8258817195892334,
+  "A2v1": 97.28844165802002,
+  "A2": 138.65827822685242,
+  "A3": 3.1768622398376465
+ },
+ "projection_fallbacks": 0,
+ "seconds": 269.34269309043884
+}

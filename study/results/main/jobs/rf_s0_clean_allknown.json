@@ -1,0 +1,32 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 0,
+ "variant": "clean",
+ "fold": "allknown",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 120826,
+ "train_seconds": 14.126035451889038,
+ "threshold": 0.04,
+ "threshold_sha256": "a888fe9e2469182b8e3e3bca241d3189dc144349bc2d0ac64c56c444276e9763",
+ "test_fpr": 0.0097,
+ "test_fpr_true_benign": 0.00898158397906813,
+ "test_fpr_attempted": 0.12301587301587301,
+ "n_attempted_in_test": 252,
+ "known_rates": {
+  "DoS": 1.0,
+  "DDoS": 1.0,
+  "PortScan": 1.0,
+  "BruteForce": 0.9995192307692308,
+  "Botnet": 1.0,
+  "WebAttack": 1.0
+ },
+ "K_pp": 99.98798076923077,
+ "auroc": 0.9999981022059828,
+ "S_indices_sha256": "e5decfbc441aafc29fbdbba16845ce9f6edd45a6b4354ae8ef10b02c124450d8",
+ "attack_seconds": {
+  "A3": 14.670019626617432
+ },
+ "projection_fallbacks": 0,
+ "seconds": 29.18162965774536
+}

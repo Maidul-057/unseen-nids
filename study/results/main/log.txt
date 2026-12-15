@@ -1,0 +1,116 @@
+2026-12-15 04:57:38 zip not available (platform unpacked it on upload): zip container checksum not checked; all five CSV checksums OK
+2026-12-15 04:57:40 Zaro module imported; device cuda
+2026-12-15 04:58:41 data OK: 1715197 rows, 82 features, 42 in the Zaro-defined modifiable subset
+2026-12-15 04:58:41 390 jobs in the plan
+2026-12-15 04:58:41 320 jobs already done, 70 to do
+2026-12-15 04:58:45 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-15 04:58:55 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:11 done mlp_s2_clean_allknown in 86s (1/70)
+2026-12-15 05:00:14 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:14 done mlp_s2_clean_DoS in 4s (2/70)
+2026-12-15 05:00:18 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:18 done mlp_s2_clean_DDoS in 4s (3/70)
+2026-12-15 05:00:22 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:23 done mlp_s2_clean_PortScan in 4s (4/70)
+2026-12-15 05:00:27 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:27 done mlp_s2_clean_BruteForce in 4s (5/70)
+2026-12-15 05:00:31 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:31 done mlp_s2_clean_Botnet in 4s (6/70)
+2026-12-15 05:00:36 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-15 05:00:36 done mlp_s2_clean_WebAttack in 4s (7/70)
+2026-12-15 05:00:59 trained mlp noise-0.5 in 23s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-15 05:02:14 done mlp_s2_noise-0.5_allknown in 98s (8/70)
+2026-12-15 05:02:34 trained mlp noise-0.5 in 19s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:02:34 done mlp_s2_noise-0.5_DoS in 20s (9/70)
+2026-12-15 05:02:54 trained mlp noise-0.5 in 20s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:02:54 done mlp_s2_noise-0.5_DDoS in 20s (10/70)
+2026-12-15 05:03:16 trained mlp noise-0.5 in 22s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-15 05:03:16 done mlp_s2_noise-0.5_PortScan in 22s (11/70)
+2026-12-15 05:03:38 trained mlp noise-0.5 in 22s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-15 05:03:38 done mlp_s2_noise-0.5_BruteForce in 22s (12/70)
+2026-12-15 05:04:01 trained mlp noise-0.5 in 22s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-15 05:04:01 done mlp_s2_noise-0.5_Botnet in 23s (13/70)
+2026-12-15 05:04:24 trained mlp noise-0.5 in 22s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-15 05:04:24 done mlp_s2_noise-0.5_WebAttack in 23s (14/70)
+2026-12-15 05:07:05 trained mlp AT-0.5 in 161s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-15 05:08:20 done mlp_s2_AT-0.5_allknown in 236s (15/70)
+2026-12-15 05:10:41 trained mlp AT-0.5 in 140s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:10:41 done mlp_s2_AT-0.5_DoS in 140s (16/70)
+2026-12-15 05:13:01 trained mlp AT-0.5 in 140s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:13:01 done mlp_s2_AT-0.5_DDoS in 140s (17/70)
+2026-12-15 05:15:34 trained mlp AT-0.5 in 153s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-15 05:15:34 done mlp_s2_AT-0.5_PortScan in 153s (18/70)
+2026-12-15 05:18:09 trained mlp AT-0.5 in 154s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-15 05:18:09 done mlp_s2_AT-0.5_BruteForce in 154s (19/70)
+2026-12-15 05:20:48 trained mlp AT-0.5 in 159s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-15 05:20:48 done mlp_s2_AT-0.5_Botnet in 159s (20/70)
+2026-12-15 05:23:26 trained mlp AT-0.5 in 158s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-15 05:23:26 done mlp_s2_AT-0.5_WebAttack in 158s (21/70)
+2026-12-15 05:23:49 trained mlp noise-0.2 in 22s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-15 05:25:03 done mlp_s2_noise-0.2_allknown in 96s (22/70)
+2026-12-15 05:25:22 trained mlp noise-0.2 in 19s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:25:23 done mlp_s2_noise-0.2_DoS in 19s (23/70)
+2026-12-15 05:25:42 trained mlp noise-0.2 in 19s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:25:42 done mlp_s2_noise-0.2_DDoS in 20s (24/70)
+2026-12-15 05:26:04 trained mlp noise-0.2 in 21s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-15 05:26:04 done mlp_s2_noise-0.2_PortScan in 21s (25/70)
+2026-12-15 05:26:25 trained mlp noise-0.2 in 21s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-15 05:26:26 done mlp_s2_noise-0.2_BruteForce in 21s (26/70)
+2026-12-15 05:26:48 trained mlp noise-0.2 in 22s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-15 05:26:48 done mlp_s2_noise-0.2_Botnet in 22s (27/70)
+2026-12-15 05:27:10 trained mlp noise-0.2 in 22s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-15 05:27:10 done mlp_s2_noise-0.2_WebAttack in 22s (28/70)
+2026-12-15 05:29:48 trained mlp AT-0.2 in 157s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-15 05:31:02 done mlp_s2_AT-0.2_allknown in 231s (29/70)
+2026-12-15 05:33:19 trained mlp AT-0.2 in 137s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:33:19 done mlp_s2_AT-0.2_DoS in 137s (30/70)
+2026-12-15 05:35:37 trained mlp AT-0.2 in 138s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-15 05:35:37 done mlp_s2_AT-0.2_DDoS in 138s (31/70)
+2026-12-15 05:38:09 trained mlp AT-0.2 in 151s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-15 05:38:09 done mlp_s2_AT-0.2_PortScan in 151s (32/70)
+2026-12-15 05:40:40 trained mlp AT-0.2 in 151s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-15 05:40:40 done mlp_s2_AT-0.2_BruteForce in 152s (33/70)
+2026-12-15 05:43:18 trained mlp AT-0.2 in 157s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-15 05:43:18 done mlp_s2_AT-0.2_Botnet in 157s (34/70)
+2026-12-15 05:45:56 trained mlp AT-0.2 in 157s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-15 05:45:56 done mlp_s2_AT-0.2_WebAttack in 158s (35/70)
+2026-12-15 05:45:59 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-15 05:46:29 done rf_s0_clean_allknown in 29s (36/70)
+2026-12-15 05:46:40 done rf_s0_clean_DoS in 11s (37/70)
+2026-12-15 05:46:51 done rf_s0_clean_DDoS in 11s (38/70)
+2026-12-15 05:47:03 done rf_s0_clean_PortScan in 12s (39/70)
+2026-12-15 05:47:17 done rf_s0_clean_BruteForce in 14s (40/70)
+2026-12-15 05:47:32 done rf_s0_clean_Botnet in 14s (41/70)
+2026-12-15 05:47:46 done rf_s0_clean_WebAttack in 14s (42/70)
+2026-12-15 05:47:50 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-15 05:48:19 done rf_s1_clean_allknown in 29s (43/70)
+2026-12-15 05:48:31 done rf_s1_clean_DoS in 11s (44/70)
+2026-12-15 05:48:43 done rf_s1_clean_DDoS in 12s (45/70)
+2026-12-15 05:48:55 done rf_s1_clean_PortScan in 12s (46/70)
+2026-12-15 05:49:09 done rf_s1_clean_BruteForce in 14s (47/70)
+2026-12-15 05:49:24 done rf_s1_clean_Botnet in 14s (48/70)
+2026-12-15 05:49:39 done rf_s1_clean_WebAttack in 15s (49/70)
+2026-12-15 05:50:08 done rf_s2_clean_allknown in 29s (50/70)
+2026-12-15 05:50:19 done rf_s2_clean_DoS in 11s (51/70)
+2026-12-15 05:50:31 done rf_s2_clean_DDoS in 11s (52/70)
+2026-12-15 05:50:43 done rf_s2_clean_PortScan in 11s (53/70)
+2026-12-15 05:50:57 done rf_s2_clean_BruteForce in 14s (54/70)
+2026-12-15 05:51:11 done rf_s2_clean_Botnet in 14s (55/70)
+2026-12-15 05:51:25 done rf_s2_clean_WebAttack in 14s (56/70)
+2026-12-15 05:51:29 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-15 05:51:58 done rf_s3_clean_allknown in 29s (57/70)
+2026-12-15 05:52:09 done rf_s3_clean_DoS in 11s (58/70)
+2026-12-15 05:52:21 done rf_s3_clean_DDoS in 11s (59/70)
+2026-12-15 05:52:32 done rf_s3_clean_PortScan in 11s (60/70)
+2026-12-15 05:52:46 done rf_s3_clean_BruteForce in 13s (61/70)
+2026-12-15 05:53:01 done rf_s3_clean_Botnet in 14s (62/70)
+2026-12-15 05:53:15 done rf_s3_clean_WebAttack in 14s (63/70)
+2026-12-15 05:53:18 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-15 05:53:47 done rf_s4_clean_allknown in 29s (64/70)
+2026-12-15 05:53:58 done rf_s4_clean_DoS in 11s (65/70)
+2026-12-15 05:54:10 done rf_s4_clean_DDoS in 11s (66/70)
+2026-12-15 05:54:21 done rf_s4_clean_PortScan in 11s (67/70)
+2026-12-15 05:54:35 done rf_s4_clean_BruteForce in 14s (68/70)
+2026-12-15 05:54:50 done rf_s4_clean_Botnet in 14s (69/70)
+2026-12-15 05:55:04 done rf_s4_clean_WebAttack in 14s (70/70)
+2026-12-15 05:55:04 ALL JOBS DONE

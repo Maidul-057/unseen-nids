@@ -1,0 +1,19 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 2,
+ "variant": "clean",
+ "fold": "BruteForce",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 115973,
+ "train_seconds": 13.84899353981018,
+ "threshold": 0.03357390110997585,
+ "threshold_sha256": "2fae34a782867afec34dedd1cfa5edbbcd9578da11746d4125ea4bef97018793",
+ "test_fpr": 0.00955,
+ "test_fpr_true_benign": 0.008983392048314042,
+ "test_fpr_attempted": 0.09615384615384616,
+ "n_attempted_in_test": 260,
+ "heldout_detection": 0.5716346153846154,
+ "n_heldout": 2080,
+ "seconds": 14.040307998657227
+}

@@ -1,0 +1,118 @@
+{
+ "block": "primary",
+ "model": "cnn",
+ "seed": 8,
+ "variant": "AT-0.5",
+ "fold": "allknown",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 120826,
+ "at_bug_check_passed": true,
+ "train_log": {
+  "variant": "AT-0.5",
+  "eps": 0.5,
+  "epochs": [
+   {
+    "epoch": 0,
+    "adv_loss": 0.20580500778663208,
+    "clean_loss_same_rows": 0.08381785931345864
+   },
+   {
+    "epoch": 1,
+    "adv_loss": 0.0617975580873031,
+    "clean_loss_same_rows": 0.019256232069830917
+   },
+   {
+    "epoch": 2,
+    "adv_loss": 0.04375210191543467,
+    "clean_loss_same_rows": 0.014927039306681857
+   },
+   {
+    "epoch": 3,
+    "adv_loss": 0.03422553191786253,
+    "clean_loss_same_rows": 0.012220530719787348
+   },
+   {
+    "epoch": 4,
+    "adv_loss": 0.0323161788506017,
+    "clean_loss_same_rows": 0.012474496230871887
+   },
+   {
+    "epoch": 5,
+    "adv_loss": 0.025543686896942405,
+    "clean_loss_same_rows": 0.011270915051342962
+   },
+   {
+    "epoch": 6,
+    "adv_loss": 0.02013046931639665,
+    "clean_loss_same_rows": 0.009056817141507793
+   },
+   {
+    "epoch": 7,
+    "adv_loss": 0.019812119315709857,
+    "clean_loss_same_rows": 0.008855071632027275
+   },
+   {
+    "epoch": 8,
+    "adv_loss": 0.018023014924453445,
+    "clean_loss_same_rows": 0.007901435298169987
+   },
+   {
+    "epoch": 9,
+    "adv_loss": 0.01697360400220979,
+    "clean_loss_same_rows": 0.009287846937687869
+   }
+  ],
+  "n_perturbed": 204547,
+  "checks": 2360,
+  "seconds": 191.43369913101196
+ },
+ "train_seconds": 191.5838189125061,
+ "threshold": -2.9429580807685984,
+ "threshold_sha256": "588f2d9b8f65b3e9d9a268a491a7c3e6e575909254b2aa0620f515bc2d6dd10b",
+ "test_fpr": 0.01125,
+ "test_fpr_true_benign": 0.010544328962931273,
+ "test_fpr_attempted": 0.11787072243346007,
+ "n_attempted_in_test": 263,
+ "known_rates": {
+  "DoS": 1.0,
+  "DDoS": 1.0,
+  "PortScan": 0.9935036812472932,
+  "BruteForce": 0.9980769230769231,
+  "Botnet": 1.0,
+  "WebAttack": 0.96875
+ },
+ "K_pp": 99.7895151081054,
+ "auroc": 0.9998792736647999,
+ "S_indices_sha256": "bb3068adc47f82ba9dbf6b37113d1b6845e0adc495b7737885288248b1749f62",
+ "identity_violations_A2": {
+  "0.2": {
+   "Flow Bytes/s": 0.972613031006693,
+   "Flow Packets/s": 0.992828848517962,
+   "Fwd Packets/s": 0.9959704958339025,
+   "Bwd Packets/s": 0.9912580248599918,
+   "Fwd Packet Length Mean": 0.85603059691299,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9484360060101079,
+   "Average Packet Size": 0.8947585354125163
+  },
+  "0.5": {
+   "Flow Bytes/s": 0.9891408277557711,
+   "Flow Packets/s": 0.9971315394071848,
+   "Fwd Packets/s": 0.996721759322497,
+   "Bwd Packets/s": 0.9902335746482721,
+   "Fwd Packet Length Mean": 0.9813550061467012,
+   "Bwd Packet Length Mean": 0.0,
+   "Fwd Segment Size Avg": 0.9887310476710832,
+   "Average Packet Size": 0.9679879095967576
+  }
+ },
+ "attack_seconds": {
+  "A1f": 3.5826895236968994,
+  "A1c": 3.8236262798309326,
+  "A2v1": 97.33860802650452,
+  "A2": 138.80193209648132,
+  "A3": 3.1522276401519775
+ },
+ "projection_fallbacks": 0,
+ "seconds": 438.72073340415955
+}

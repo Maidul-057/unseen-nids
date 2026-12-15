@@ -1,0 +1,19 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 0,
+ "variant": "clean",
+ "fold": "DoS",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 105826,
+ "train_seconds": 10.599792718887329,
+ "threshold": 0.02755957893145352,
+ "threshold_sha256": "7a8f1e7d11e32a1645ca6377004af32faec632eba6c00134cbbc1a0b7bfd9e17",
+ "test_fpr": 0.00985,
+ "test_fpr_true_benign": 0.008880949984904902,
+ "test_fpr_attempted": 0.1626984126984127,
+ "n_attempted_in_test": 252,
+ "heldout_detection": 0.9912,
+ "n_heldout": 5000,
+ "seconds": 10.804008722305298
+}

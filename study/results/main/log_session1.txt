@@ -1,0 +1,656 @@
+2026-12-13 17:28:08 zip not available (platform unpacked it on upload): zip container checksum not checked; all five CSV checksums OK
+2026-12-13 17:28:09 Zaro module imported; device cuda
+2026-12-13 17:29:10 data OK: 1715197 rows, 82 features, 42 in the Zaro-defined modifiable subset
+2026-12-13 17:29:10 390 jobs in the plan
+2026-12-13 17:29:10 0 jobs already done, 390 to do
+2026-12-13 17:29:14 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 17:29:44 trained cnn clean in 26s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 17:33:51 done cnn_s0_clean_allknown in 277s (1/390)
+2026-12-13 17:34:10 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 17:34:11 done cnn_s0_clean_DoS in 20s (2/390)
+2026-12-13 17:34:30 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 17:34:30 done cnn_s0_clean_DDoS in 20s (3/390)
+2026-12-13 17:34:52 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 17:34:52 done cnn_s0_clean_PortScan in 21s (4/390)
+2026-12-13 17:35:14 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 17:35:14 done cnn_s0_clean_BruteForce in 22s (5/390)
+2026-12-13 17:35:54 trained cnn noise-0.5 in 40s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-13 17:40:01 done cnn_s0_noise-0.5_allknown in 287s (6/390)
+2026-12-13 17:40:36 trained cnn noise-0.5 in 35s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 17:40:36 done cnn_s0_noise-0.5_DoS in 35s (7/390)
+2026-12-13 17:41:11 trained cnn noise-0.5 in 35s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 17:41:11 done cnn_s0_noise-0.5_DDoS in 35s (8/390)
+2026-12-13 17:41:49 trained cnn noise-0.5 in 38s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-13 17:41:50 done cnn_s0_noise-0.5_PortScan in 38s (9/390)
+2026-12-13 17:42:28 trained cnn noise-0.5 in 38s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-13 17:42:28 done cnn_s0_noise-0.5_BruteForce in 38s (10/390)
+2026-12-13 17:45:40 trained cnn AT-0.5 in 191s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-13 17:49:47 done cnn_s0_AT-0.5_allknown in 439s (11/390)
+2026-12-13 17:52:35 trained cnn AT-0.5 in 168s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 17:52:35 done cnn_s0_AT-0.5_DoS in 168s (12/390)
+2026-12-13 17:55:24 trained cnn AT-0.5 in 168s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 17:55:24 done cnn_s0_AT-0.5_DDoS in 168s (13/390)
+2026-12-13 17:58:27 trained cnn AT-0.5 in 183s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-13 17:58:28 done cnn_s0_AT-0.5_PortScan in 184s (14/390)
+2026-12-13 18:01:32 trained cnn AT-0.5 in 184s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-13 18:01:32 done cnn_s0_AT-0.5_BruteForce in 184s (15/390)
+2026-12-13 18:01:36 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 18:01:58 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:06:05 done cnn_s1_clean_allknown in 270s (16/390)
+2026-12-13 18:06:25 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:06:25 done cnn_s1_clean_DoS in 20s (17/390)
+2026-12-13 18:06:45 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:06:45 done cnn_s1_clean_DDoS in 20s (18/390)
+2026-12-13 18:07:06 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:07:07 done cnn_s1_clean_PortScan in 21s (19/390)
+2026-12-13 18:07:28 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:07:28 done cnn_s1_clean_BruteForce in 21s (20/390)
+2026-12-13 18:08:08 trained cnn noise-0.5 in 39s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-13 18:12:15 done cnn_s1_noise-0.5_allknown in 287s (21/390)
+2026-12-13 18:12:50 trained cnn noise-0.5 in 34s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-13 18:12:50 done cnn_s1_noise-0.5_DoS in 35s (22/390)
+2026-12-13 18:13:25 trained cnn noise-0.5 in 34s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-13 18:13:25 done cnn_s1_noise-0.5_DDoS in 35s (23/390)
+2026-12-13 18:14:03 trained cnn noise-0.5 in 38s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-13 18:14:03 done cnn_s1_noise-0.5_PortScan in 38s (24/390)
+2026-12-13 18:14:42 trained cnn noise-0.5 in 38s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-13 18:14:42 done cnn_s1_noise-0.5_BruteForce in 38s (25/390)
+2026-12-13 18:17:53 trained cnn AT-0.5 in 191s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-13 18:22:00 done cnn_s1_AT-0.5_allknown in 438s (26/390)
+2026-12-13 18:24:48 trained cnn AT-0.5 in 168s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-13 18:24:48 done cnn_s1_AT-0.5_DoS in 168s (27/390)
+2026-12-13 18:27:36 trained cnn AT-0.5 in 168s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-13 18:27:36 done cnn_s1_AT-0.5_DDoS in 168s (28/390)
+2026-12-13 18:30:40 trained cnn AT-0.5 in 183s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-13 18:30:40 done cnn_s1_AT-0.5_PortScan in 183s (29/390)
+2026-12-13 18:33:44 trained cnn AT-0.5 in 184s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-13 18:33:44 done cnn_s1_AT-0.5_BruteForce in 184s (30/390)
+2026-12-13 18:33:48 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 18:34:10 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:38:17 done cnn_s2_clean_allknown in 269s (31/390)
+2026-12-13 18:38:37 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:38:37 done cnn_s2_clean_DoS in 20s (32/390)
+2026-12-13 18:38:57 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:38:57 done cnn_s2_clean_DDoS in 20s (33/390)
+2026-12-13 18:39:18 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:39:19 done cnn_s2_clean_PortScan in 21s (34/390)
+2026-12-13 18:39:40 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 18:39:40 done cnn_s2_clean_BruteForce in 21s (35/390)
+2026-12-13 18:40:20 trained cnn noise-0.5 in 39s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-13 18:44:27 done cnn_s2_noise-0.5_allknown in 287s (36/390)
+2026-12-13 18:45:02 trained cnn noise-0.5 in 35s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-13 18:45:02 done cnn_s2_noise-0.5_DoS in 35s (37/390)
+2026-12-13 18:45:37 trained cnn noise-0.5 in 34s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-13 18:45:37 done cnn_s2_noise-0.5_DDoS in 35s (38/390)
+2026-12-13 18:46:15 trained cnn noise-0.5 in 38s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-13 18:46:16 done cnn_s2_noise-0.5_PortScan in 38s (39/390)
+2026-12-13 18:46:54 trained cnn noise-0.5 in 38s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-13 18:46:54 done cnn_s2_noise-0.5_BruteForce in 38s (40/390)
+2026-12-13 18:50:06 trained cnn AT-0.5 in 191s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-13 18:54:12 done cnn_s2_AT-0.5_allknown in 438s (41/390)
+2026-12-13 18:57:01 trained cnn AT-0.5 in 168s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-13 18:57:01 done cnn_s2_AT-0.5_DoS in 168s (42/390)
+2026-12-13 18:59:49 trained cnn AT-0.5 in 168s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-13 18:59:49 done cnn_s2_AT-0.5_DDoS in 168s (43/390)
+2026-12-13 19:02:53 trained cnn AT-0.5 in 183s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-13 19:02:53 done cnn_s2_AT-0.5_PortScan in 183s (44/390)
+2026-12-13 19:05:58 trained cnn AT-0.5 in 184s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-13 19:05:58 done cnn_s2_AT-0.5_BruteForce in 185s (45/390)
+2026-12-13 19:06:02 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 19:06:24 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:10:31 done cnn_s3_clean_allknown in 269s (46/390)
+2026-12-13 19:10:51 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:10:51 done cnn_s3_clean_DoS in 20s (47/390)
+2026-12-13 19:11:11 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:11:11 done cnn_s3_clean_DDoS in 20s (48/390)
+2026-12-13 19:11:32 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:11:33 done cnn_s3_clean_PortScan in 21s (49/390)
+2026-12-13 19:11:54 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:11:54 done cnn_s3_clean_BruteForce in 21s (50/390)
+2026-12-13 19:12:34 trained cnn noise-0.5 in 39s; perturbed rows 204241; projection fallbacks so far 0
+2026-12-13 19:16:41 done cnn_s3_noise-0.5_allknown in 287s (51/390)
+2026-12-13 19:17:16 trained cnn noise-0.5 in 34s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-13 19:17:16 done cnn_s3_noise-0.5_DoS in 35s (52/390)
+2026-12-13 19:17:51 trained cnn noise-0.5 in 34s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-13 19:17:51 done cnn_s3_noise-0.5_DDoS in 35s (53/390)
+2026-12-13 19:18:29 trained cnn noise-0.5 in 38s; perturbed rows 177330; projection fallbacks so far 0
+2026-12-13 19:18:29 done cnn_s3_noise-0.5_PortScan in 38s (54/390)
+2026-12-13 19:19:08 trained cnn noise-0.5 in 38s; perturbed rows 179551; projection fallbacks so far 0
+2026-12-13 19:19:08 done cnn_s3_noise-0.5_BruteForce in 38s (55/390)
+2026-12-13 19:22:20 trained cnn AT-0.5 in 191s; perturbed rows 204241; projection fallbacks so far 0
+2026-12-13 19:26:27 done cnn_s3_AT-0.5_allknown in 439s (56/390)
+2026-12-13 19:29:15 trained cnn AT-0.5 in 168s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-13 19:29:15 done cnn_s3_AT-0.5_DoS in 168s (57/390)
+2026-12-13 19:32:03 trained cnn AT-0.5 in 168s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-13 19:32:04 done cnn_s3_AT-0.5_DDoS in 168s (58/390)
+2026-12-13 19:35:07 trained cnn AT-0.5 in 183s; perturbed rows 177330; projection fallbacks so far 0
+2026-12-13 19:35:07 done cnn_s3_AT-0.5_PortScan in 183s (59/390)
+2026-12-13 19:38:11 trained cnn AT-0.5 in 184s; perturbed rows 179551; projection fallbacks so far 0
+2026-12-13 19:38:11 done cnn_s3_AT-0.5_BruteForce in 184s (60/390)
+2026-12-13 19:38:15 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 19:38:38 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:42:45 done cnn_s4_clean_allknown in 270s (61/390)
+2026-12-13 19:43:05 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:43:05 done cnn_s4_clean_DoS in 20s (62/390)
+2026-12-13 19:43:24 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:43:25 done cnn_s4_clean_DDoS in 20s (63/390)
+2026-12-13 19:43:46 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:43:46 done cnn_s4_clean_PortScan in 21s (64/390)
+2026-12-13 19:44:08 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 19:44:08 done cnn_s4_clean_BruteForce in 21s (65/390)
+2026-12-13 19:44:47 trained cnn noise-0.5 in 39s; perturbed rows 204075; projection fallbacks so far 0
+2026-12-13 19:48:54 done cnn_s4_noise-0.5_allknown in 287s (66/390)
+2026-12-13 19:49:29 trained cnn noise-0.5 in 34s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-13 19:49:29 done cnn_s4_noise-0.5_DoS in 35s (67/390)
+2026-12-13 19:50:04 trained cnn noise-0.5 in 34s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-13 19:50:04 done cnn_s4_noise-0.5_DDoS in 35s (68/390)
+2026-12-13 19:50:42 trained cnn noise-0.5 in 38s; perturbed rows 177042; projection fallbacks so far 0
+2026-12-13 19:50:43 done cnn_s4_noise-0.5_PortScan in 38s (69/390)
+2026-12-13 19:51:21 trained cnn noise-0.5 in 38s; perturbed rows 179946; projection fallbacks so far 0
+2026-12-13 19:51:21 done cnn_s4_noise-0.5_BruteForce in 38s (70/390)
+2026-12-13 19:54:32 trained cnn AT-0.5 in 191s; perturbed rows 204075; projection fallbacks so far 0
+2026-12-13 19:58:39 done cnn_s4_AT-0.5_allknown in 438s (71/390)
+2026-12-13 20:01:27 trained cnn AT-0.5 in 168s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-13 20:01:28 done cnn_s4_AT-0.5_DoS in 168s (72/390)
+2026-12-13 20:04:15 trained cnn AT-0.5 in 168s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-13 20:04:16 done cnn_s4_AT-0.5_DDoS in 168s (73/390)
+2026-12-13 20:07:19 trained cnn AT-0.5 in 183s; perturbed rows 177042; projection fallbacks so far 0
+2026-12-13 20:07:19 done cnn_s4_AT-0.5_PortScan in 183s (74/390)
+2026-12-13 20:10:24 trained cnn AT-0.5 in 184s; perturbed rows 179946; projection fallbacks so far 0
+2026-12-13 20:10:24 done cnn_s4_AT-0.5_BruteForce in 184s (75/390)
+2026-12-13 20:10:28 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 20:10:50 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:14:57 done cnn_s5_clean_allknown in 269s (76/390)
+2026-12-13 20:15:17 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:15:17 done cnn_s5_clean_DoS in 20s (77/390)
+2026-12-13 20:15:37 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:15:37 done cnn_s5_clean_DDoS in 20s (78/390)
+2026-12-13 20:15:58 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:15:59 done cnn_s5_clean_PortScan in 21s (79/390)
+2026-12-13 20:16:20 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:16:20 done cnn_s5_clean_BruteForce in 21s (80/390)
+2026-12-13 20:17:00 trained cnn noise-0.5 in 39s; perturbed rows 204330; projection fallbacks so far 0
+2026-12-13 20:21:07 done cnn_s5_noise-0.5_allknown in 287s (81/390)
+2026-12-13 20:21:42 trained cnn noise-0.5 in 35s; perturbed rows 129164; projection fallbacks so far 0
+2026-12-13 20:21:42 done cnn_s5_noise-0.5_DoS in 35s (82/390)
+2026-12-13 20:22:17 trained cnn noise-0.5 in 34s; perturbed rows 129164; projection fallbacks so far 0
+2026-12-13 20:22:17 done cnn_s5_noise-0.5_DDoS in 35s (83/390)
+2026-12-13 20:22:55 trained cnn noise-0.5 in 38s; perturbed rows 177279; projection fallbacks so far 0
+2026-12-13 20:22:56 done cnn_s5_noise-0.5_PortScan in 38s (84/390)
+2026-12-13 20:23:34 trained cnn noise-0.5 in 38s; perturbed rows 179780; projection fallbacks so far 0
+2026-12-13 20:23:34 done cnn_s5_noise-0.5_BruteForce in 38s (85/390)
+2026-12-13 20:26:46 trained cnn AT-0.5 in 191s; perturbed rows 204330; projection fallbacks so far 0
+2026-12-13 20:30:53 done cnn_s5_AT-0.5_allknown in 439s (86/390)
+2026-12-13 20:33:41 trained cnn AT-0.5 in 168s; perturbed rows 129164; projection fallbacks so far 0
+2026-12-13 20:33:42 done cnn_s5_AT-0.5_DoS in 169s (87/390)
+2026-12-13 20:36:30 trained cnn AT-0.5 in 168s; perturbed rows 129164; projection fallbacks so far 0
+2026-12-13 20:36:30 done cnn_s5_AT-0.5_DDoS in 168s (88/390)
+2026-12-13 20:39:34 trained cnn AT-0.5 in 184s; perturbed rows 177279; projection fallbacks so far 0
+2026-12-13 20:39:35 done cnn_s5_AT-0.5_PortScan in 184s (89/390)
+2026-12-13 20:42:39 trained cnn AT-0.5 in 184s; perturbed rows 179780; projection fallbacks so far 0
+2026-12-13 20:42:39 done cnn_s5_AT-0.5_BruteForce in 185s (90/390)
+2026-12-13 20:42:43 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 20:43:06 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:47:13 done cnn_s6_clean_allknown in 270s (91/390)
+2026-12-13 20:47:33 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:47:33 done cnn_s6_clean_DoS in 20s (92/390)
+2026-12-13 20:47:53 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:47:53 done cnn_s6_clean_DDoS in 20s (93/390)
+2026-12-13 20:48:14 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:48:14 done cnn_s6_clean_PortScan in 21s (94/390)
+2026-12-13 20:48:36 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 20:48:36 done cnn_s6_clean_BruteForce in 21s (95/390)
+2026-12-13 20:49:16 trained cnn noise-0.5 in 40s; perturbed rows 203979; projection fallbacks so far 0
+2026-12-13 20:53:23 done cnn_s6_noise-0.5_allknown in 287s (96/390)
+2026-12-13 20:53:58 trained cnn noise-0.5 in 34s; perturbed rows 128992; projection fallbacks so far 0
+2026-12-13 20:53:58 done cnn_s6_noise-0.5_DoS in 35s (97/390)
+2026-12-13 20:54:33 trained cnn noise-0.5 in 35s; perturbed rows 128992; projection fallbacks so far 0
+2026-12-13 20:54:33 done cnn_s6_noise-0.5_DDoS in 35s (98/390)
+2026-12-13 20:55:11 trained cnn noise-0.5 in 38s; perturbed rows 177435; projection fallbacks so far 0
+2026-12-13 20:55:12 done cnn_s6_noise-0.5_PortScan in 38s (99/390)
+2026-12-13 20:55:50 trained cnn noise-0.5 in 38s; perturbed rows 179969; projection fallbacks so far 0
+2026-12-13 20:55:50 done cnn_s6_noise-0.5_BruteForce in 38s (100/390)
+2026-12-13 20:59:02 trained cnn AT-0.5 in 192s; perturbed rows 203979; projection fallbacks so far 0
+2026-12-13 21:03:09 done cnn_s6_AT-0.5_allknown in 439s (101/390)
+2026-12-13 21:05:57 trained cnn AT-0.5 in 168s; perturbed rows 128992; projection fallbacks so far 0
+2026-12-13 21:05:58 done cnn_s6_AT-0.5_DoS in 168s (102/390)
+2026-12-13 21:08:46 trained cnn AT-0.5 in 168s; perturbed rows 128992; projection fallbacks so far 0
+2026-12-13 21:08:46 done cnn_s6_AT-0.5_DDoS in 168s (103/390)
+2026-12-13 21:11:50 trained cnn AT-0.5 in 183s; perturbed rows 177435; projection fallbacks so far 0
+2026-12-13 21:11:50 done cnn_s6_AT-0.5_PortScan in 183s (104/390)
+2026-12-13 21:14:55 trained cnn AT-0.5 in 184s; perturbed rows 179969; projection fallbacks so far 0
+2026-12-13 21:14:55 done cnn_s6_AT-0.5_BruteForce in 185s (105/390)
+2026-12-13 21:14:59 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 21:15:21 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:19:28 done cnn_s7_clean_allknown in 269s (106/390)
+2026-12-13 21:19:48 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:19:48 done cnn_s7_clean_DoS in 20s (107/390)
+2026-12-13 21:20:08 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:20:08 done cnn_s7_clean_DDoS in 20s (108/390)
+2026-12-13 21:20:29 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:20:30 done cnn_s7_clean_PortScan in 21s (109/390)
+2026-12-13 21:20:51 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:20:51 done cnn_s7_clean_BruteForce in 21s (110/390)
+2026-12-13 21:21:31 trained cnn noise-0.5 in 39s; perturbed rows 203486; projection fallbacks so far 0
+2026-12-13 21:25:38 done cnn_s7_noise-0.5_allknown in 287s (111/390)
+2026-12-13 21:26:13 trained cnn noise-0.5 in 35s; perturbed rows 128584; projection fallbacks so far 0
+2026-12-13 21:26:13 done cnn_s7_noise-0.5_DoS in 35s (112/390)
+2026-12-13 21:26:48 trained cnn noise-0.5 in 34s; perturbed rows 128584; projection fallbacks so far 0
+2026-12-13 21:26:48 done cnn_s7_noise-0.5_DDoS in 35s (113/390)
+2026-12-13 21:27:26 trained cnn noise-0.5 in 38s; perturbed rows 176585; projection fallbacks so far 0
+2026-12-13 21:27:27 done cnn_s7_noise-0.5_PortScan in 38s (114/390)
+2026-12-13 21:28:05 trained cnn noise-0.5 in 38s; perturbed rows 179112; projection fallbacks so far 0
+2026-12-13 21:28:05 done cnn_s7_noise-0.5_BruteForce in 38s (115/390)
+2026-12-13 21:31:17 trained cnn AT-0.5 in 192s; perturbed rows 203486; projection fallbacks so far 0
+2026-12-13 21:35:24 done cnn_s7_AT-0.5_allknown in 439s (116/390)
+2026-12-13 21:38:12 trained cnn AT-0.5 in 168s; perturbed rows 128584; projection fallbacks so far 0
+2026-12-13 21:38:12 done cnn_s7_AT-0.5_DoS in 168s (117/390)
+2026-12-13 21:41:01 trained cnn AT-0.5 in 168s; perturbed rows 128584; projection fallbacks so far 0
+2026-12-13 21:41:01 done cnn_s7_AT-0.5_DDoS in 169s (118/390)
+2026-12-13 21:44:05 trained cnn AT-0.5 in 184s; perturbed rows 176585; projection fallbacks so far 0
+2026-12-13 21:44:05 done cnn_s7_AT-0.5_PortScan in 184s (119/390)
+2026-12-13 21:47:10 trained cnn AT-0.5 in 185s; perturbed rows 179112; projection fallbacks so far 0
+2026-12-13 21:47:10 done cnn_s7_AT-0.5_BruteForce in 185s (120/390)
+2026-12-13 21:47:14 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 21:47:37 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:51:44 done cnn_s8_clean_allknown in 270s (121/390)
+2026-12-13 21:52:04 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:52:04 done cnn_s8_clean_DoS in 20s (122/390)
+2026-12-13 21:52:24 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:52:24 done cnn_s8_clean_DDoS in 20s (123/390)
+2026-12-13 21:52:45 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:52:46 done cnn_s8_clean_PortScan in 21s (124/390)
+2026-12-13 21:53:07 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 21:53:07 done cnn_s8_clean_BruteForce in 21s (125/390)
+2026-12-13 21:53:47 trained cnn noise-0.5 in 40s; perturbed rows 204547; projection fallbacks so far 0
+2026-12-13 21:57:54 done cnn_s8_noise-0.5_allknown in 287s (126/390)
+2026-12-13 21:58:29 trained cnn noise-0.5 in 35s; perturbed rows 129739; projection fallbacks so far 0
+2026-12-13 21:58:30 done cnn_s8_noise-0.5_DoS in 35s (127/390)
+2026-12-13 21:59:05 trained cnn noise-0.5 in 35s; perturbed rows 129739; projection fallbacks so far 0
+2026-12-13 21:59:05 done cnn_s8_noise-0.5_DDoS in 35s (128/390)
+2026-12-13 21:59:43 trained cnn noise-0.5 in 38s; perturbed rows 177512; projection fallbacks so far 0
+2026-12-13 21:59:43 done cnn_s8_noise-0.5_PortScan in 38s (129/390)
+2026-12-13 22:00:21 trained cnn noise-0.5 in 38s; perturbed rows 179915; projection fallbacks so far 0
+2026-12-13 22:00:22 done cnn_s8_noise-0.5_BruteForce in 38s (130/390)
+2026-12-13 22:03:33 trained cnn AT-0.5 in 191s; perturbed rows 204547; projection fallbacks so far 0
+2026-12-13 22:07:41 done cnn_s8_AT-0.5_allknown in 439s (131/390)
+2026-12-13 22:10:29 trained cnn AT-0.5 in 168s; perturbed rows 129739; projection fallbacks so far 0
+2026-12-13 22:10:29 done cnn_s8_AT-0.5_DoS in 168s (132/390)
+2026-12-13 22:13:18 trained cnn AT-0.5 in 168s; perturbed rows 129739; projection fallbacks so far 0
+2026-12-13 22:13:18 done cnn_s8_AT-0.5_DDoS in 168s (133/390)
+2026-12-13 22:16:22 trained cnn AT-0.5 in 183s; perturbed rows 177512; projection fallbacks so far 0
+2026-12-13 22:16:22 done cnn_s8_AT-0.5_PortScan in 184s (134/390)
+2026-12-13 22:19:27 trained cnn AT-0.5 in 184s; perturbed rows 179915; projection fallbacks so far 0
+2026-12-13 22:19:27 done cnn_s8_AT-0.5_BruteForce in 185s (135/390)
+2026-12-13 22:19:31 split sizes {'benign_train': 80000, 'benign_val': 20000, 'benign_test': 40000, 'train_DoS': 15000, 'train_DDoS': 15000, 'train_PortScan': 5386, 'train_BruteForce': 4853, 'train_Botnet': 515, 'train_WebAttack': 72, 'test_DoS': 5000, 'test_DDoS': 5000, 'test_PortScan': 2309, 'test_BruteForce': 2080, 'test_Botnet': 221, 'test_WebAttack': 32}
+2026-12-13 22:19:53 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:24:00 done cnn_s9_clean_allknown in 270s (136/390)
+2026-12-13 22:24:20 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:24:20 done cnn_s9_clean_DoS in 20s (137/390)
+2026-12-13 22:24:40 trained cnn clean in 19s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:24:40 done cnn_s9_clean_DDoS in 20s (138/390)
+2026-12-13 22:25:02 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:25:02 done cnn_s9_clean_PortScan in 21s (139/390)
+2026-12-13 22:25:24 trained cnn clean in 21s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:25:24 done cnn_s9_clean_BruteForce in 21s (140/390)
+2026-12-13 22:26:04 trained cnn noise-0.5 in 40s; perturbed rows 204593; projection fallbacks so far 0
+2026-12-13 22:30:11 done cnn_s9_noise-0.5_allknown in 287s (141/390)
+2026-12-13 22:30:46 trained cnn noise-0.5 in 35s; perturbed rows 129245; projection fallbacks so far 0
+2026-12-13 22:30:46 done cnn_s9_noise-0.5_DoS in 35s (142/390)
+2026-12-13 22:31:21 trained cnn noise-0.5 in 35s; perturbed rows 129245; projection fallbacks so far 0
+2026-12-13 22:31:21 done cnn_s9_noise-0.5_DDoS in 35s (143/390)
+2026-12-13 22:32:00 trained cnn noise-0.5 in 38s; perturbed rows 177317; projection fallbacks so far 0
+2026-12-13 22:32:00 done cnn_s9_noise-0.5_PortScan in 38s (144/390)
+2026-12-13 22:32:38 trained cnn noise-0.5 in 38s; perturbed rows 179958; projection fallbacks so far 0
+2026-12-13 22:32:38 done cnn_s9_noise-0.5_BruteForce in 38s (145/390)
+2026-12-13 22:35:50 trained cnn AT-0.5 in 191s; perturbed rows 204593; projection fallbacks so far 0
+2026-12-13 22:39:57 done cnn_s9_AT-0.5_allknown in 439s (146/390)
+2026-12-13 22:42:46 trained cnn AT-0.5 in 168s; perturbed rows 129245; projection fallbacks so far 0
+2026-12-13 22:42:46 done cnn_s9_AT-0.5_DoS in 169s (147/390)
+2026-12-13 22:45:34 trained cnn AT-0.5 in 168s; perturbed rows 129245; projection fallbacks so far 0
+2026-12-13 22:45:35 done cnn_s9_AT-0.5_DDoS in 168s (148/390)
+2026-12-13 22:48:38 trained cnn AT-0.5 in 183s; perturbed rows 177317; projection fallbacks so far 0
+2026-12-13 22:48:39 done cnn_s9_AT-0.5_PortScan in 184s (149/390)
+2026-12-13 22:51:43 trained cnn AT-0.5 in 184s; perturbed rows 179958; projection fallbacks so far 0
+2026-12-13 22:51:43 done cnn_s9_AT-0.5_BruteForce in 185s (150/390)
+2026-12-13 22:52:06 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:52:06 done cnn_s0_clean_Botnet in 22s (151/390)
+2026-12-13 22:52:29 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 22:52:29 done cnn_s0_clean_WebAttack in 22s (152/390)
+2026-12-13 22:53:09 trained cnn noise-0.5 in 39s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-13 22:53:09 done cnn_s0_noise-0.5_Botnet in 40s (153/390)
+2026-12-13 22:53:49 trained cnn noise-0.5 in 39s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-13 22:53:49 done cnn_s0_noise-0.5_WebAttack in 40s (154/390)
+2026-12-13 22:57:00 trained cnn AT-0.5 in 191s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-13 22:57:00 done cnn_s0_AT-0.5_Botnet in 191s (155/390)
+2026-12-13 23:00:12 trained cnn AT-0.5 in 191s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-13 23:00:12 done cnn_s0_AT-0.5_WebAttack in 192s (156/390)
+2026-12-13 23:00:34 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:00:34 done cnn_s1_clean_Botnet in 22s (157/390)
+2026-12-13 23:00:57 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:00:57 done cnn_s1_clean_WebAttack in 22s (158/390)
+2026-12-13 23:01:37 trained cnn noise-0.5 in 39s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-13 23:01:37 done cnn_s1_noise-0.5_Botnet in 40s (159/390)
+2026-12-13 23:02:17 trained cnn noise-0.5 in 39s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-13 23:02:17 done cnn_s1_noise-0.5_WebAttack in 40s (160/390)
+2026-12-13 23:05:28 trained cnn AT-0.5 in 190s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-13 23:05:28 done cnn_s1_AT-0.5_Botnet in 191s (161/390)
+2026-12-13 23:08:40 trained cnn AT-0.5 in 191s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-13 23:08:40 done cnn_s1_AT-0.5_WebAttack in 192s (162/390)
+2026-12-13 23:09:03 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:09:03 done cnn_s2_clean_Botnet in 22s (163/390)
+2026-12-13 23:09:26 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:09:26 done cnn_s2_clean_WebAttack in 23s (164/390)
+2026-12-13 23:10:06 trained cnn noise-0.5 in 39s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-13 23:10:06 done cnn_s2_noise-0.5_Botnet in 40s (165/390)
+2026-12-13 23:10:46 trained cnn noise-0.5 in 39s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-13 23:10:46 done cnn_s2_noise-0.5_WebAttack in 40s (166/390)
+2026-12-13 23:13:57 trained cnn AT-0.5 in 191s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-13 23:13:57 done cnn_s2_AT-0.5_Botnet in 191s (167/390)
+2026-12-13 23:17:09 trained cnn AT-0.5 in 191s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-13 23:17:09 done cnn_s2_AT-0.5_WebAttack in 192s (168/390)
+2026-12-13 23:17:31 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:17:32 done cnn_s3_clean_Botnet in 22s (169/390)
+2026-12-13 23:17:54 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:17:54 done cnn_s3_clean_WebAttack in 22s (170/390)
+2026-12-13 23:18:34 trained cnn noise-0.5 in 39s; perturbed rows 201432; projection fallbacks so far 0
+2026-12-13 23:18:34 done cnn_s3_noise-0.5_Botnet in 40s (171/390)
+2026-12-13 23:19:14 trained cnn noise-0.5 in 39s; perturbed rows 203723; projection fallbacks so far 0
+2026-12-13 23:19:14 done cnn_s3_noise-0.5_WebAttack in 40s (172/390)
+2026-12-13 23:22:25 trained cnn AT-0.5 in 191s; perturbed rows 201432; projection fallbacks so far 0
+2026-12-13 23:22:25 done cnn_s3_AT-0.5_Botnet in 191s (173/390)
+2026-12-13 23:25:37 trained cnn AT-0.5 in 191s; perturbed rows 203723; projection fallbacks so far 0
+2026-12-13 23:25:37 done cnn_s3_AT-0.5_WebAttack in 192s (174/390)
+2026-12-13 23:26:00 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:26:00 done cnn_s4_clean_Botnet in 22s (175/390)
+2026-12-13 23:26:23 trained cnn clean in 22s; perturbed rows 0; projection fallbacks so far 0
+2026-12-13 23:26:23 done cnn_s4_clean_WebAttack in 22s (176/390)
+2026-12-13 23:27:02 trained cnn noise-0.5 in 39s; perturbed rows 201926; projection fallbacks so far 0
+2026-12-13 23:27:03 done cnn_s4_noise-0.5_Botnet in 40s (177/390)
+2026-12-13 23:27:42 trained cnn noise-0.5 in 39s; perturbed rows 203752; projection fallbacks so far 0
+2026-12-13 23:27:43 done cnn_s4_noise-0.5_WebAttack in 40s (178/390)
+2026-12-13 23:30:54 trained cnn AT-0.5 in 190s; perturbed rows 201926; projection fallbacks so far 0
+2026-12-13 23:30:54 done cnn_s4_AT-0.5_Botnet in 191s (179/390)
+2026-12-13 23:34:06 trained cnn AT-0.5 in 191s; perturbed rows 203752; projection fallbacks so far 0
+2026-12-13 23:34:06 done cnn_s4_AT-0.5_WebAttack in 192s (180/390)
+2026-12-13 23:34:46 trained cnn noise-0.2 in 39s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-13 23:38:53 done cnn_s0_noise-0.2_allknown in 287s (181/390)
+2026-12-13 23:39:28 trained cnn noise-0.2 in 34s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 23:39:28 done cnn_s0_noise-0.2_DoS in 35s (182/390)
+2026-12-13 23:40:03 trained cnn noise-0.2 in 35s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 23:40:03 done cnn_s0_noise-0.2_DDoS in 35s (183/390)
+2026-12-13 23:40:41 trained cnn noise-0.2 in 38s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-13 23:40:41 done cnn_s0_noise-0.2_PortScan in 38s (184/390)
+2026-12-13 23:41:20 trained cnn noise-0.2 in 38s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-13 23:41:20 done cnn_s0_noise-0.2_BruteForce in 38s (185/390)
+2026-12-13 23:42:00 trained cnn noise-0.2 in 39s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-13 23:42:00 done cnn_s0_noise-0.2_Botnet in 40s (186/390)
+2026-12-13 23:42:40 trained cnn noise-0.2 in 39s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-13 23:42:40 done cnn_s0_noise-0.2_WebAttack in 40s (187/390)
+2026-12-13 23:45:51 trained cnn AT-0.2 in 191s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-13 23:49:58 done cnn_s0_AT-0.2_allknown in 438s (188/390)
+2026-12-13 23:52:47 trained cnn AT-0.2 in 168s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 23:52:47 done cnn_s0_AT-0.2_DoS in 168s (189/390)
+2026-12-13 23:55:36 trained cnn AT-0.2 in 168s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-13 23:55:36 done cnn_s0_AT-0.2_DDoS in 168s (190/390)
+2026-12-13 23:58:39 trained cnn AT-0.2 in 183s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-13 23:58:40 done cnn_s0_AT-0.2_PortScan in 184s (191/390)
+2026-12-14 00:01:45 trained cnn AT-0.2 in 184s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-14 00:01:45 done cnn_s0_AT-0.2_BruteForce in 185s (192/390)
+2026-12-14 00:04:57 trained cnn AT-0.2 in 191s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-14 00:04:57 done cnn_s0_AT-0.2_Botnet in 192s (193/390)
+2026-12-14 00:08:09 trained cnn AT-0.2 in 192s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-14 00:08:09 done cnn_s0_AT-0.2_WebAttack in 192s (194/390)
+2026-12-14 00:08:49 trained cnn noise-0.2 in 40s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 00:12:56 done cnn_s1_noise-0.2_allknown in 287s (195/390)
+2026-12-14 00:13:31 trained cnn noise-0.2 in 34s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 00:13:32 done cnn_s1_noise-0.2_DoS in 35s (196/390)
+2026-12-14 00:14:06 trained cnn noise-0.2 in 34s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 00:14:07 done cnn_s1_noise-0.2_DDoS in 35s (197/390)
+2026-12-14 00:14:45 trained cnn noise-0.2 in 38s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 00:14:45 done cnn_s1_noise-0.2_PortScan in 38s (198/390)
+2026-12-14 00:15:23 trained cnn noise-0.2 in 38s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 00:15:24 done cnn_s1_noise-0.2_BruteForce in 38s (199/390)
+2026-12-14 00:16:03 trained cnn noise-0.2 in 39s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 00:16:04 done cnn_s1_noise-0.2_Botnet in 40s (200/390)
+2026-12-14 00:16:43 trained cnn noise-0.2 in 39s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 00:16:44 done cnn_s1_noise-0.2_WebAttack in 40s (201/390)
+2026-12-14 00:19:56 trained cnn AT-0.2 in 192s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 00:24:03 done cnn_s1_AT-0.2_allknown in 439s (202/390)
+2026-12-14 00:26:52 trained cnn AT-0.2 in 168s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 00:26:52 done cnn_s1_AT-0.2_DoS in 169s (203/390)
+2026-12-14 00:29:41 trained cnn AT-0.2 in 168s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 00:29:41 done cnn_s1_AT-0.2_DDoS in 169s (204/390)
+2026-12-14 00:32:45 trained cnn AT-0.2 in 184s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 00:32:45 done cnn_s1_AT-0.2_PortScan in 184s (205/390)
+2026-12-14 00:35:50 trained cnn AT-0.2 in 184s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 00:35:50 done cnn_s1_AT-0.2_BruteForce in 185s (206/390)
+2026-12-14 00:39:01 trained cnn AT-0.2 in 191s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 00:39:01 done cnn_s1_AT-0.2_Botnet in 191s (207/390)
+2026-12-14 00:42:13 trained cnn AT-0.2 in 192s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 00:42:14 done cnn_s1_AT-0.2_WebAttack in 192s (208/390)
+2026-12-14 00:42:54 trained cnn noise-0.2 in 40s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-14 00:47:01 done cnn_s2_noise-0.2_allknown in 287s (209/390)
+2026-12-14 00:47:35 trained cnn noise-0.2 in 35s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-14 00:47:36 done cnn_s2_noise-0.2_DoS in 35s (210/390)
+2026-12-14 00:48:11 trained cnn noise-0.2 in 34s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-14 00:48:11 done cnn_s2_noise-0.2_DDoS in 35s (211/390)
+2026-12-14 00:48:49 trained cnn noise-0.2 in 38s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-14 00:48:49 done cnn_s2_noise-0.2_PortScan in 38s (212/390)
+2026-12-14 00:49:28 trained cnn noise-0.2 in 38s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-14 00:49:28 done cnn_s2_noise-0.2_BruteForce in 38s (213/390)
+2026-12-14 00:50:08 trained cnn noise-0.2 in 39s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-14 00:50:08 done cnn_s2_noise-0.2_Botnet in 40s (214/390)
+2026-12-14 00:50:48 trained cnn noise-0.2 in 40s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-14 00:50:48 done cnn_s2_noise-0.2_WebAttack in 40s (215/390)
+2026-12-14 00:54:00 trained cnn AT-0.2 in 192s; perturbed rows 204379; projection fallbacks so far 0
+2026-12-14 00:58:07 done cnn_s2_AT-0.2_allknown in 439s (216/390)
+2026-12-14 01:00:55 trained cnn AT-0.2 in 168s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-14 01:00:56 done cnn_s2_AT-0.2_DoS in 168s (217/390)
+2026-12-14 01:03:45 trained cnn AT-0.2 in 168s; perturbed rows 128706; projection fallbacks so far 0
+2026-12-14 01:03:45 done cnn_s2_AT-0.2_DDoS in 169s (218/390)
+2026-12-14 01:06:49 trained cnn AT-0.2 in 184s; perturbed rows 177526; projection fallbacks so far 0
+2026-12-14 01:06:49 done cnn_s2_AT-0.2_PortScan in 184s (219/390)
+2026-12-14 01:09:54 trained cnn AT-0.2 in 185s; perturbed rows 179962; projection fallbacks so far 0
+2026-12-14 01:09:54 done cnn_s2_AT-0.2_BruteForce in 185s (220/390)
+2026-12-14 01:13:06 trained cnn AT-0.2 in 191s; perturbed rows 201837; projection fallbacks so far 0
+2026-12-14 01:13:06 done cnn_s2_AT-0.2_Botnet in 191s (221/390)
+2026-12-14 01:16:18 trained cnn AT-0.2 in 192s; perturbed rows 203441; projection fallbacks so far 0
+2026-12-14 01:16:18 done cnn_s2_AT-0.2_WebAttack in 192s (222/390)
+2026-12-14 01:16:58 trained cnn noise-0.2 in 40s; perturbed rows 204241; projection fallbacks so far 0
+2026-12-14 01:21:05 done cnn_s3_noise-0.2_allknown in 287s (223/390)
+2026-12-14 01:21:40 trained cnn noise-0.2 in 35s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-14 01:21:40 done cnn_s3_noise-0.2_DoS in 35s (224/390)
+2026-12-14 01:22:15 trained cnn noise-0.2 in 35s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-14 01:22:16 done cnn_s3_noise-0.2_DDoS in 35s (225/390)
+2026-12-14 01:22:54 trained cnn noise-0.2 in 38s; perturbed rows 177330; projection fallbacks so far 0
+2026-12-14 01:22:54 done cnn_s3_noise-0.2_PortScan in 38s (226/390)
+2026-12-14 01:23:32 trained cnn noise-0.2 in 38s; perturbed rows 179551; projection fallbacks so far 0
+2026-12-14 01:23:32 done cnn_s3_noise-0.2_BruteForce in 38s (227/390)
+2026-12-14 01:24:12 trained cnn noise-0.2 in 39s; perturbed rows 201432; projection fallbacks so far 0
+2026-12-14 01:24:12 done cnn_s3_noise-0.2_Botnet in 40s (228/390)
+2026-12-14 01:24:52 trained cnn noise-0.2 in 39s; perturbed rows 203723; projection fallbacks so far 0
+2026-12-14 01:24:52 done cnn_s3_noise-0.2_WebAttack in 40s (229/390)
+2026-12-14 01:28:05 trained cnn AT-0.2 in 192s; perturbed rows 204241; projection fallbacks so far 0
+2026-12-14 01:32:12 done cnn_s3_AT-0.2_allknown in 439s (230/390)
+2026-12-14 01:35:00 trained cnn AT-0.2 in 168s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-14 01:35:00 done cnn_s3_AT-0.2_DoS in 168s (231/390)
+2026-12-14 01:37:49 trained cnn AT-0.2 in 168s; perturbed rows 129342; projection fallbacks so far 0
+2026-12-14 01:37:49 done cnn_s3_AT-0.2_DDoS in 169s (232/390)
+2026-12-14 01:40:53 trained cnn AT-0.2 in 183s; perturbed rows 177330; projection fallbacks so far 0
+2026-12-14 01:40:53 done cnn_s3_AT-0.2_PortScan in 184s (233/390)
+2026-12-14 01:43:58 trained cnn AT-0.2 in 184s; perturbed rows 179551; projection fallbacks so far 0
+2026-12-14 01:43:58 done cnn_s3_AT-0.2_BruteForce in 185s (234/390)
+2026-12-14 01:47:09 trained cnn AT-0.2 in 190s; perturbed rows 201432; projection fallbacks so far 0
+2026-12-14 01:47:09 done cnn_s3_AT-0.2_Botnet in 191s (235/390)
+2026-12-14 01:50:21 trained cnn AT-0.2 in 191s; perturbed rows 203723; projection fallbacks so far 0
+2026-12-14 01:50:21 done cnn_s3_AT-0.2_WebAttack in 192s (236/390)
+2026-12-14 01:51:01 trained cnn noise-0.2 in 39s; perturbed rows 204075; projection fallbacks so far 0
+2026-12-14 01:55:08 done cnn_s4_noise-0.2_allknown in 287s (237/390)
+2026-12-14 01:55:43 trained cnn noise-0.2 in 34s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-14 01:55:43 done cnn_s4_noise-0.2_DoS in 35s (238/390)
+2026-12-14 01:56:18 trained cnn noise-0.2 in 34s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-14 01:56:18 done cnn_s4_noise-0.2_DDoS in 35s (239/390)
+2026-12-14 01:56:56 trained cnn noise-0.2 in 38s; perturbed rows 177042; projection fallbacks so far 0
+2026-12-14 01:56:57 done cnn_s4_noise-0.2_PortScan in 38s (240/390)
+2026-12-14 01:57:35 trained cnn noise-0.2 in 38s; perturbed rows 179946; projection fallbacks so far 0
+2026-12-14 01:57:35 done cnn_s4_noise-0.2_BruteForce in 38s (241/390)
+2026-12-14 01:58:15 trained cnn noise-0.2 in 39s; perturbed rows 201926; projection fallbacks so far 0
+2026-12-14 01:58:15 done cnn_s4_noise-0.2_Botnet in 40s (242/390)
+2026-12-14 01:58:55 trained cnn noise-0.2 in 39s; perturbed rows 203752; projection fallbacks so far 0
+2026-12-14 01:58:55 done cnn_s4_noise-0.2_WebAttack in 40s (243/390)
+2026-12-14 02:02:07 trained cnn AT-0.2 in 191s; perturbed rows 204075; projection fallbacks so far 0
+2026-12-14 02:06:14 done cnn_s4_AT-0.2_allknown in 439s (244/390)
+2026-12-14 02:09:03 trained cnn AT-0.2 in 168s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-14 02:09:03 done cnn_s4_AT-0.2_DoS in 169s (245/390)
+2026-12-14 02:11:52 trained cnn AT-0.2 in 168s; perturbed rows 129568; projection fallbacks so far 0
+2026-12-14 02:11:52 done cnn_s4_AT-0.2_DDoS in 169s (246/390)
+2026-12-14 02:14:56 trained cnn AT-0.2 in 184s; perturbed rows 177042; projection fallbacks so far 0
+2026-12-14 02:14:57 done cnn_s4_AT-0.2_PortScan in 184s (247/390)
+2026-12-14 02:18:02 trained cnn AT-0.2 in 185s; perturbed rows 179946; projection fallbacks so far 0
+2026-12-14 02:18:02 done cnn_s4_AT-0.2_BruteForce in 185s (248/390)
+2026-12-14 02:21:14 trained cnn AT-0.2 in 191s; perturbed rows 201926; projection fallbacks so far 0
+2026-12-14 02:21:14 done cnn_s4_AT-0.2_Botnet in 192s (249/390)
+2026-12-14 02:24:26 trained cnn AT-0.2 in 192s; perturbed rows 203752; projection fallbacks so far 0
+2026-12-14 02:24:26 done cnn_s4_AT-0.2_WebAttack in 192s (250/390)
+2026-12-14 02:24:30 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:25:44 done mlp_s0_clean_allknown in 78s (251/390)
+2026-12-14 02:25:48 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:25:48 done mlp_s0_clean_DoS in 4s (252/390)
+2026-12-14 02:25:52 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:25:52 done mlp_s0_clean_DDoS in 3s (253/390)
+2026-12-14 02:25:56 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:25:56 done mlp_s0_clean_PortScan in 4s (254/390)
+2026-12-14 02:26:00 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:26:00 done mlp_s0_clean_BruteForce in 4s (255/390)
+2026-12-14 02:26:05 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:26:05 done mlp_s0_clean_Botnet in 4s (256/390)
+2026-12-14 02:26:09 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 02:26:09 done mlp_s0_clean_WebAttack in 4s (257/390)
+2026-12-14 02:26:31 trained mlp noise-0.5 in 22s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-14 02:27:46 done mlp_s0_noise-0.5_allknown in 97s (258/390)
+2026-12-14 02:28:05 trained mlp noise-0.5 in 19s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:28:05 done mlp_s0_noise-0.5_DoS in 19s (259/390)
+2026-12-14 02:28:25 trained mlp noise-0.5 in 19s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:28:25 done mlp_s0_noise-0.5_DDoS in 19s (260/390)
+2026-12-14 02:28:46 trained mlp noise-0.5 in 21s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-14 02:28:46 done mlp_s0_noise-0.5_PortScan in 21s (261/390)
+2026-12-14 02:29:08 trained mlp noise-0.5 in 21s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-14 02:29:08 done mlp_s0_noise-0.5_BruteForce in 21s (262/390)
+2026-12-14 02:29:30 trained mlp noise-0.5 in 22s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-14 02:29:30 done mlp_s0_noise-0.5_Botnet in 22s (263/390)
+2026-12-14 02:29:53 trained mlp noise-0.5 in 22s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-14 02:29:53 done mlp_s0_noise-0.5_WebAttack in 22s (264/390)
+2026-12-14 02:32:31 trained mlp AT-0.5 in 158s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-14 02:33:46 done mlp_s0_AT-0.5_allknown in 233s (265/390)
+2026-12-14 02:36:04 trained mlp AT-0.5 in 138s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:36:04 done mlp_s0_AT-0.5_DoS in 138s (266/390)
+2026-12-14 02:38:23 trained mlp AT-0.5 in 138s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:38:23 done mlp_s0_AT-0.5_DDoS in 138s (267/390)
+2026-12-14 02:40:55 trained mlp AT-0.5 in 151s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-14 02:40:55 done mlp_s0_AT-0.5_PortScan in 152s (268/390)
+2026-12-14 02:43:27 trained mlp AT-0.5 in 152s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-14 02:43:27 done mlp_s0_AT-0.5_BruteForce in 152s (269/390)
+2026-12-14 02:46:05 trained mlp AT-0.5 in 157s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-14 02:46:05 done mlp_s0_AT-0.5_Botnet in 158s (270/390)
+2026-12-14 02:48:43 trained mlp AT-0.5 in 158s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-14 02:48:43 done mlp_s0_AT-0.5_WebAttack in 158s (271/390)
+2026-12-14 02:49:06 trained mlp noise-0.2 in 22s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-14 02:50:20 done mlp_s0_noise-0.2_allknown in 96s (272/390)
+2026-12-14 02:50:40 trained mlp noise-0.2 in 19s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:50:40 done mlp_s0_noise-0.2_DoS in 19s (273/390)
+2026-12-14 02:50:59 trained mlp noise-0.2 in 19s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:50:59 done mlp_s0_noise-0.2_DDoS in 19s (274/390)
+2026-12-14 02:51:21 trained mlp noise-0.2 in 21s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-14 02:51:21 done mlp_s0_noise-0.2_PortScan in 21s (275/390)
+2026-12-14 02:51:42 trained mlp noise-0.2 in 21s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-14 02:51:42 done mlp_s0_noise-0.2_BruteForce in 21s (276/390)
+2026-12-14 02:52:04 trained mlp noise-0.2 in 22s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-14 02:52:05 done mlp_s0_noise-0.2_Botnet in 22s (277/390)
+2026-12-14 02:52:27 trained mlp noise-0.2 in 22s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-14 02:52:27 done mlp_s0_noise-0.2_WebAttack in 22s (278/390)
+2026-12-14 02:55:05 trained mlp AT-0.2 in 158s; perturbed rows 204432; projection fallbacks so far 0
+2026-12-14 02:56:19 done mlp_s0_AT-0.2_allknown in 232s (279/390)
+2026-12-14 02:58:37 trained mlp AT-0.2 in 138s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 02:58:37 done mlp_s0_AT-0.2_DoS in 138s (280/390)
+2026-12-14 03:00:56 trained mlp AT-0.2 in 138s; perturbed rows 129075; projection fallbacks so far 0
+2026-12-14 03:00:56 done mlp_s0_AT-0.2_DDoS in 138s (281/390)
+2026-12-14 03:03:28 trained mlp AT-0.2 in 151s; perturbed rows 177717; projection fallbacks so far 0
+2026-12-14 03:03:28 done mlp_s0_AT-0.2_PortScan in 152s (282/390)
+2026-12-14 03:06:01 trained mlp AT-0.2 in 152s; perturbed rows 179620; projection fallbacks so far 0
+2026-12-14 03:06:01 done mlp_s0_AT-0.2_BruteForce in 152s (283/390)
+2026-12-14 03:08:39 trained mlp AT-0.2 in 157s; perturbed rows 201504; projection fallbacks so far 0
+2026-12-14 03:08:39 done mlp_s0_AT-0.2_Botnet in 158s (284/390)
+2026-12-14 03:11:17 trained mlp AT-0.2 in 158s; perturbed rows 204109; projection fallbacks so far 0
+2026-12-14 03:11:17 done mlp_s0_AT-0.2_WebAttack in 158s (285/390)
+2026-12-14 03:11:22 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:36 done mlp_s1_clean_allknown in 78s (286/390)
+2026-12-14 03:12:39 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:39 done mlp_s1_clean_DoS in 4s (287/390)
+2026-12-14 03:12:43 trained mlp clean in 3s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:43 done mlp_s1_clean_DDoS in 4s (288/390)
+2026-12-14 03:12:47 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:47 done mlp_s1_clean_PortScan in 4s (289/390)
+2026-12-14 03:12:52 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:52 done mlp_s1_clean_BruteForce in 4s (290/390)
+2026-12-14 03:12:56 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:12:56 done mlp_s1_clean_Botnet in 4s (291/390)
+2026-12-14 03:13:00 trained mlp clean in 4s; perturbed rows 0; projection fallbacks so far 0
+2026-12-14 03:13:00 done mlp_s1_clean_WebAttack in 4s (292/390)
+2026-12-14 03:13:23 trained mlp noise-0.5 in 22s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 03:14:39 done mlp_s1_noise-0.5_allknown in 98s (293/390)
+2026-12-14 03:14:59 trained mlp noise-0.5 in 20s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:14:59 done mlp_s1_noise-0.5_DoS in 20s (294/390)
+2026-12-14 03:15:19 trained mlp noise-0.5 in 20s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:15:20 done mlp_s1_noise-0.5_DDoS in 20s (295/390)
+2026-12-14 03:15:42 trained mlp noise-0.5 in 22s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 03:15:42 done mlp_s1_noise-0.5_PortScan in 22s (296/390)
+2026-12-14 03:16:05 trained mlp noise-0.5 in 22s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 03:16:05 done mlp_s1_noise-0.5_BruteForce in 22s (297/390)
+2026-12-14 03:16:27 trained mlp noise-0.5 in 22s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 03:16:28 done mlp_s1_noise-0.5_Botnet in 22s (298/390)
+2026-12-14 03:16:50 trained mlp noise-0.5 in 22s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 03:16:50 done mlp_s1_noise-0.5_WebAttack in 22s (299/390)
+2026-12-14 03:19:29 trained mlp AT-0.5 in 158s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 03:20:47 done mlp_s1_AT-0.5_allknown in 236s (300/390)
+2026-12-14 03:23:15 trained mlp AT-0.5 in 148s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:23:15 done mlp_s1_AT-0.5_DoS in 148s (301/390)
+2026-12-14 03:25:41 trained mlp AT-0.5 in 145s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:25:41 done mlp_s1_AT-0.5_DDoS in 145s (302/390)
+2026-12-14 03:28:19 trained mlp AT-0.5 in 158s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 03:28:19 done mlp_s1_AT-0.5_PortScan in 158s (303/390)
+2026-12-14 03:30:58 trained mlp AT-0.5 in 159s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 03:30:58 done mlp_s1_AT-0.5_BruteForce in 159s (304/390)
+2026-12-14 03:33:44 trained mlp AT-0.5 in 166s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 03:33:44 done mlp_s1_AT-0.5_Botnet in 166s (305/390)
+2026-12-14 03:36:28 trained mlp AT-0.5 in 163s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 03:36:28 done mlp_s1_AT-0.5_WebAttack in 164s (306/390)
+2026-12-14 03:36:51 trained mlp noise-0.2 in 22s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 03:38:08 done mlp_s1_noise-0.2_allknown in 99s (307/390)
+2026-12-14 03:38:28 trained mlp noise-0.2 in 19s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:38:28 done mlp_s1_noise-0.2_DoS in 20s (308/390)
+2026-12-14 03:38:48 trained mlp noise-0.2 in 20s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:38:48 done mlp_s1_noise-0.2_DDoS in 20s (309/390)
+2026-12-14 03:39:10 trained mlp noise-0.2 in 22s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 03:39:10 done mlp_s1_noise-0.2_PortScan in 22s (310/390)
+2026-12-14 03:39:32 trained mlp noise-0.2 in 21s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 03:39:32 done mlp_s1_noise-0.2_BruteForce in 22s (311/390)
+2026-12-14 03:39:55 trained mlp noise-0.2 in 22s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 03:39:55 done mlp_s1_noise-0.2_Botnet in 22s (312/390)
+2026-12-14 03:40:17 trained mlp noise-0.2 in 22s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 03:40:17 done mlp_s1_noise-0.2_WebAttack in 22s (313/390)
+2026-12-14 03:42:59 trained mlp AT-0.2 in 161s; perturbed rows 203980; projection fallbacks so far 0
+2026-12-14 03:44:18 done mlp_s1_AT-0.2_allknown in 240s (314/390)
+2026-12-14 03:46:45 trained mlp AT-0.2 in 147s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:46:45 done mlp_s1_AT-0.2_DoS in 147s (315/390)
+2026-12-14 03:49:08 trained mlp AT-0.2 in 143s; perturbed rows 129069; projection fallbacks so far 0
+2026-12-14 03:49:09 done mlp_s1_AT-0.2_DDoS in 143s (316/390)
+2026-12-14 03:51:46 trained mlp AT-0.2 in 157s; perturbed rows 176865; projection fallbacks so far 0
+2026-12-14 03:51:46 done mlp_s1_AT-0.2_PortScan in 157s (317/390)
+2026-12-14 03:54:31 trained mlp AT-0.2 in 165s; perturbed rows 179776; projection fallbacks so far 0
+2026-12-14 03:54:32 done mlp_s1_AT-0.2_BruteForce in 165s (318/390)
+2026-12-14 03:57:23 trained mlp AT-0.2 in 171s; perturbed rows 201134; projection fallbacks so far 0
+2026-12-14 03:57:23 done mlp_s1_AT-0.2_Botnet in 171s (319/390)
+2026-12-14 04:00:09 trained mlp AT-0.2 in 166s; perturbed rows 202952; projection fallbacks so far 0
+2026-12-14 04:00:09 done mlp_s1_AT-0.2_WebAttack in 166s (320/390)
+2026-12-14 04:00:09 time limit reached after 320 jobs; 70 left for the next session

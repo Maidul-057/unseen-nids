@@ -1,0 +1,19 @@
+{
+ "block": "reference-rf",
+ "model": "rf",
+ "seed": 0,
+ "variant": "clean",
+ "fold": "Botnet",
+ "plan": "v1.0 + Amendments 1-4 (approved 2026-12-13; tag plan-v1.0-amend-4-approved)",
+ "n_train": 120311,
+ "train_seconds": 14.26844048500061,
+ "threshold": 0.033984159013272584,
+ "threshold_sha256": "916c90b33057e4c1b758f573f27cc15a84276d1bc9d6247158e7d447e43c7fe4",
+ "test_fpr": 0.01055,
+ "test_fpr_true_benign": 0.00966086343966992,
+ "test_fpr_attempted": 0.15079365079365079,
+ "n_attempted_in_test": 252,
+ "heldout_detection": 0.9457013574660633,
+ "n_heldout": 221,
+ "seconds": 14.464831829071045
+}
